@@ -253,7 +253,7 @@ class RecipeError extends Error { constructor(problems) { super(problems.join("\
 const VOICES = ["low", "high", "squeaky", "growly", "ghostly", "old"];
 const MUSIC = ["jolly", "sneaky", "spooky", "grand", "dreamy", "silly"];
 const MOVES = ["loose", "stick", "talk", "tight"];
-const MOST = { puppets: 4, parts: 9, shapes: 24, holes: 12, scenery: 5, beats: 14, points: 40 };
+const MOST = { puppets: 4, parts: 9, shapes: 24, holes: 12, scenery: 5, beats: 14, points: 40, dots: 1200 };
 
 function readJson(input) {
   if (input && typeof input === "object") return input;
@@ -324,6 +324,7 @@ function parseRecipe(input) {
     const s = pick(o.sound, `${w}: "sound"`, SOUNDS, ""), c = pick(o.crowd, `${w}: "crowd"`, CROWD, ""); if (s) step.sound = s; if (c) step.crowd = c;
     recipe.play.push(step);
   }
+  const dots = [...recipe.puppets.flatMap((p) => p.parts), ...recipe.scenery].flatMap((o) => [...o.shapes, ...o.holes]).reduce((a, p) => a + (p.points?.length ?? 0), 0); if (dots > MOST.dots) wrong(`All "points" together are ${dots}. Use at most ${MOST.dots} in the whole play, with simpler shapes.`);
   if (problems.length) throw new RecipeError([...new Set(problems)].slice(0, 12));
   return recipe;
 }
@@ -358,7 +359,9 @@ class Grid {
         const u0 = Math.max(i0, Math.floor((Math.min(ax, bx) - reach - x0) / STEP)), u1 = Math.min(i1, Math.ceil((Math.max(ax, bx) + reach - x0) / STEP)), v0 = Math.max(j0, Math.floor((Math.min(ay, by) - reach - y0) / STEP)), v1 = Math.min(j1, Math.ceil((Math.max(ay, by) + reach - y0) / STEP));
         for (let v = v0; v <= v1; v++) {
           const y = y0 + v * STEP; if (ay > y !== by > y) hits[v - j0].push(((bx - ax) * (y - ay)) / (by - ay) + ax);
-          for (let u = u0; u <= u1; u++) { const x = x0 + u * STEP, t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / l)), q = (x - ax - t * ex) ** 2 + (y - ay - t * ey) ** 2, k = (v - j0) * w + u - i0; if (q < near[k]) near[k] = q; }
+          let s = 0, e = 1; if (ey) { s = (y - reach - ay) / ey; e = (y + reach - ay) / ey; if (s > e) [s, e] = [e, s]; s = Math.max(0, Math.min(1, s)); e = Math.max(0, Math.min(1, e)); } // the piece of this side that is near this row
+          const xa = ax + ex * s, xb = ax + ex * e, from = Math.max(u0, Math.floor((Math.min(xa, xb) - reach - x0) / STEP)), to = Math.min(u1, Math.ceil((Math.max(xa, xb) + reach - x0) / STEP));
+          for (let u = from; u <= to; u++) { const x = x0 + u * STEP, t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / l)), q = (x - ax - t * ex) ** 2 + (y - ay - t * ey) ** 2, k = (v - j0) * w + u - i0; if (q < near[k]) near[k] = q; }
         }
       }
       for (let v = j0; v <= j1; v++) {
@@ -580,28 +583,8 @@ function build(recipe) {
 
 return { HOLE, EAR, NECK, RIM, BAR, HEAD, PAGE, HANDLE, swung, buildPuppet, buildThing, build };
 })();
-// src/core/report.js
-const m4 = await (async () => {
-// Does the play work, on paper and on stage? Says in plain words what doesn't.
-const { build } = m5;
-const { stagePlay, STAGE } = m3;
-function judge(recipe) {
-  const show = build(recipe), play = stagePlay(recipe, show), problems = [...show.problems, ...play.problems], tips = [];
-  const says = recipe.play.some((s) => s.says); if (!says) problems.push('Nobody says anything. Give at least one step of the play some words in "says".');
-  for (const p of show.puppets) {
-    const idle = !recipe.play.some((s) => s.who === p.name); if (idle) tips.push(`The ${p.name} has nothing to do in the play.`);
-    if (!p.parts.some((q) => q.windows.length)) tips.push(`The ${p.name} has no holes, so its shadow has no eyes.`);
-    if (p.parts.length > 1 && p.parts[0].mass > p.mass * 0.97) tips.push(`The limbs of the ${p.name} are tiny.`);
-    if (p.x + p.box[0] < -STAGE[0] / 2 - p.width * 0.4 || p.x + p.box[2] > STAGE[0] / 2 + p.width * 0.4) tips.push(`The ${p.name} stands half outside the theatre.`);
-  }
-  const pieces = show.puppets.reduce((n, p) => n + p.parts.length, 0) + show.scenery.length, pins = new Set(show.puppets.flatMap((p) => p.parts.map((q) => q.letter).filter(Boolean))).size;
-  return { works: problems.length === 0, name: recipe.name, problems: [...new Set(problems)].slice(0, 12), tips, mended: [...new Set(show.mended)], puppets: show.puppets.length, pieces, pins, seconds: Math.round(play.long), show, play };
-}
-
-return { judge };
-})();
 // src/core/pack.js
-const m8 = await (async () => {
+const m7 = await (async () => {
 // Lays all pieces out on as few pages as possible, in real size and without overlaps. The pages fit both A4 and Letter.
 const { bounds, inside } = m2;
 const AREA = [19, 24.6]; // the part of a page for pieces, in cm
@@ -632,6 +615,28 @@ function fill(list) {
 }
 
 return { AREA, GAP, quarterTurn, pieces, pack };
+})();
+// src/core/report.js
+const m4 = await (async () => {
+// Does the play work, on paper and on stage? Says in plain words what doesn't.
+const { build } = m5;
+const { stagePlay, STAGE } = m3;
+const { pack } = m7;
+function judge(recipe) {
+  const show = build(recipe), play = stagePlay(recipe, show), problems = [...show.problems, ...play.problems], tips = [];
+  const says = recipe.play.some((s) => s.says); if (!says) problems.push('Nobody says anything. Give at least one step of the play some words in "says".');
+  for (const p of show.puppets) {
+    const idle = !recipe.play.some((s) => s.who === p.name); if (idle) tips.push(`The ${p.name} has nothing to do in the play.`);
+    if (!p.parts.some((q) => q.windows.length)) tips.push(`The ${p.name} has no holes, so its shadow has no eyes.`);
+    if (p.parts.length > 1 && p.parts[0].mass > p.mass * 0.97) tips.push(`The limbs of the ${p.name} are tiny.`);
+    if (p.x + p.box[0] < -STAGE[0] / 2 - p.width * 0.4 || p.x + p.box[2] > STAGE[0] / 2 + p.width * 0.4) tips.push(`The ${p.name} stands half outside the theatre.`);
+  }
+  const pieces = show.puppets.reduce((n, p) => n + p.parts.length, 0) + show.scenery.length, pins = new Set(show.puppets.flatMap((p) => p.parts.map((q) => q.letter).filter(Boolean))).size;
+  if (!problems.length) { const n = pack(show).length; if (n > 24) problems.push(`The pieces fill ${n} pages. That is a lot of cutting, so keep it to 24. Use fewer or smaller puppets.`); }
+  return { works: problems.length === 0, name: recipe.name, problems: [...new Set(problems)].slice(0, 12), tips, mended: [...new Set(show.mended)], puppets: show.puppets.length, pieces, pins, seconds: Math.round(play.long), show, play };
+}
+
+return { judge };
 })();
 // src/core/body.js
 const m10 = await (async () => {
@@ -746,9 +751,9 @@ function cut(l, w, h) { // keeps what is on the sheet
 return { SHADOW, mix, glow, rectangle, onSheet, thing, frame, atHome, sampler };
 })();
 // src/core/sheets.js
-const m7 = await (async () => {
+const m8 = await (async () => {
 // Everything that gets printed: how to make it, the pieces in real size, the theatre, and the play to read aloud.
-const { AREA, pack, quarterTurn } = m8;
+const { AREA, pack, quarterTurn } = m7;
 const { bounds } = m2;
 const { HOLE } = m5;
 const { STAGE, LAMP, GIANT, away, direction } = m3;
@@ -1156,7 +1161,7 @@ return { EXAMPLES };
 const m0 = await (async () => {
 const { parseRecipe, RecipeError, plain } = m1;
 const { judge } = m4;
-const { allPages } = m7;
+const { allPages } = m8;
 const { Company } = m10;
 const { GIANT, STAGE, poseAt } = m3;
 const { chatPrompt, changePrompt, fixPrompt } = m11;

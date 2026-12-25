@@ -19,7 +19,9 @@ export class Grid {
         const u0 = Math.max(i0, Math.floor((Math.min(ax, bx) - reach - x0) / STEP)), u1 = Math.min(i1, Math.ceil((Math.max(ax, bx) + reach - x0) / STEP)), v0 = Math.max(j0, Math.floor((Math.min(ay, by) - reach - y0) / STEP)), v1 = Math.min(j1, Math.ceil((Math.max(ay, by) + reach - y0) / STEP));
         for (let v = v0; v <= v1; v++) {
           const y = y0 + v * STEP; if (ay > y !== by > y) hits[v - j0].push(((bx - ax) * (y - ay)) / (by - ay) + ax);
-          for (let u = u0; u <= u1; u++) { const x = x0 + u * STEP, t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / l)), q = (x - ax - t * ex) ** 2 + (y - ay - t * ey) ** 2, k = (v - j0) * w + u - i0; if (q < near[k]) near[k] = q; }
+          let s = 0, e = 1; if (ey) { s = (y - reach - ay) / ey; e = (y + reach - ay) / ey; if (s > e) [s, e] = [e, s]; s = Math.max(0, Math.min(1, s)); e = Math.max(0, Math.min(1, e)); } // the piece of this side that is near this row
+          const xa = ax + ex * s, xb = ax + ex * e, from = Math.max(u0, Math.floor((Math.min(xa, xb) - reach - x0) / STEP)), to = Math.min(u1, Math.ceil((Math.max(xa, xb) + reach - x0) / STEP));
+          for (let u = from; u <= to; u++) { const x = x0 + u * STEP, t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / l)), q = (x - ax - t * ex) ** 2 + (y - ay - t * ey) ** 2, k = (v - j0) * w + u - i0; if (q < near[k]) near[k] = q; }
         }
       }
       for (let v = j0; v <= j1; v++) {

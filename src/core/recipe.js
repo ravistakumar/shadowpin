@@ -5,7 +5,7 @@ export class RecipeError extends Error { constructor(problems) { super(problems.
 export const VOICES = ["low", "high", "squeaky", "growly", "ghostly", "old"];
 export const MUSIC = ["jolly", "sneaky", "spooky", "grand", "dreamy", "silly"];
 export const MOVES = ["loose", "stick", "talk", "tight"];
-export const MOST = { puppets: 4, parts: 9, shapes: 24, holes: 12, scenery: 5, beats: 14, points: 40 };
+export const MOST = { puppets: 4, parts: 9, shapes: 24, holes: 12, scenery: 5, beats: 14, points: 40, dots: 1200 };
 
 function readJson(input) {
   if (input && typeof input === "object") return input;
@@ -76,6 +76,7 @@ export function parseRecipe(input) {
     const s = pick(o.sound, `${w}: "sound"`, SOUNDS, ""), c = pick(o.crowd, `${w}: "crowd"`, CROWD, ""); if (s) step.sound = s; if (c) step.crowd = c;
     recipe.play.push(step);
   }
+  const dots = [...recipe.puppets.flatMap((p) => p.parts), ...recipe.scenery].flatMap((o) => [...o.shapes, ...o.holes]).reduce((a, p) => a + (p.points?.length ?? 0), 0); if (dots > MOST.dots) wrong(`All "points" together are ${dots}. Use at most ${MOST.dots} in the whole play, with simpler shapes.`);
   if (problems.length) throw new RecipeError([...new Set(problems)].slice(0, 12));
   return recipe;
 }
