@@ -25,3 +25,8 @@ test("the pages say everything you need: size check, safety, sticks, theatre and
 test("in front or behind: every part is drawn once, on the right side of the part it hangs on", () => { for (const r of shows.values()) for (const p of r.show.puppets) { const l = layers(p); assert.equal(new Set(l).size, p.parts.length); for (const q of p.parts) if (q.pin) assert.equal(l.indexOf(q) > l.indexOf(p.parts[q.on]), q.front); } });
 test("names from a recipe can't become part of the page", () => { const all = allPages(wild.show, wild.play).join(""); assert.doesNotMatch(all, /<script|<u>|<s>|<b>"/); assert.match(all, /&lt;script&gt;/); });
 test("windows are real holes in the pieces", () => { for (const r of shows.values()) for (const p of r.show.puppets) for (const q of p.parts) for (const w of q.windows) assert.ok(loopsOf(q).includes(w.loop)); });
+test("a part that talks can't bring markup into the script sheet", () => {
+  let seen = 0;
+  for (const [, r] of shows) for (const p of r.show.puppets) for (const s of p.sticks) if (s.part.moves === "talk") { const was = s.part.name; s.part.name = "<img src=x onerror='go()'>"; const all = allPages(r.show, r.play).join(""); s.part.name = was; assert.doesNotMatch(all, /<img/); if (/Move the &lt;img/.test(all)) seen++; }
+  assert.ok(seen > 0);
+});
