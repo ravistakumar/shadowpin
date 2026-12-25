@@ -2,6 +2,8 @@
 
 **Ask any AI for a shadow puppet show. Watch it, grab the puppets, then print them and pin them together.**
 
+**[Open shadowpin](https://ravistakumar.github.io/shadowpin/)** on your phone or computer. Nothing to install, no account.
+
 ![A knight with a big sword trembles in front of a huge blurry monster. The monster comes closer to the sheet, shrinks, and turns out to be tiny and asks for cheese. The knight faints](docs/demo.gif)
 
 Your AI is good at jokes and bad at joints. So shadowpin splits the job. The AI writes a short play and draws the puppets from simple shapes. shadowpin puts a hole in the right spot of both parts, with enough card around it. It finds out how far every arm can swing before it hits something, and where the sticks go. Then it performs the play for you.
@@ -10,12 +12,12 @@ Six shows are included. A dinosaur who can't reach his ice cream. A skeleton who
 
 ## Make one
 
-1. Open [`shadowpin.html`](shadowpin.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open shadowpin](https://ravistakumar.github.io/shadowpin/).
 2. Say what the show is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back, and the curtain opens. Grab a puppet by the arm and shake it. Press **Make it huge** to hold it close to the lamp.
 4. Print the puppets. The first page shows how to make them.
 
-shadowpin itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+The whole app is one file, so you can also keep it: open [`shadowpin.html`](shadowpin.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. shadowpin itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![A shadow theatre with teal curtains. A skeleton holds out his hand to a snail with a pizza box on its shell, and a small audience watches](docs/page.png)
 
@@ -91,6 +93,7 @@ The full format is in the [guide the AI reads](skills/shadowpin/SKILL.md), and t
 - **Do the puppets on the page move like the real ones?** They have the same parts, pins and limits, and every part has the weight of its piece of card. Real card rubs a bit more, so a loose pin helps.
 - **What if a puppet can't work?** The page says what is wrong, such as an arm that nobody would ever see because it lies in front of the belly. It also writes a fix request for your AI.
 - **What gets fixed by itself?** Thin necks get thicker, almost-touching shapes get joined, and an arm stops before it runs into another pin.
+- **How sure is it?** The pins and the print are checked by software. Nobody has built the puppets from real card yet. If yours goes wrong, please [open an issue](https://github.com/ravistakumar/shadowpin/issues) with a photo.
 
 ## Licence
 
