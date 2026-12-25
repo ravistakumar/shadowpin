@@ -1,0 +1,30 @@
+
+  {"name":"Granny's Sweater","line":"Made with love, and eight more years to go.","light":"#ffbe55","music":"dreamy",
+"puppets": [
+  {"name":"octopus","height":14,"x":-8,"up":1,"voice":"low","parts":[
+  {"name":"head","shapes":[{"shape":"blob","points":[[-4.6,9.6],[-3,13.4],[0,14.4],[3,13.4],[4.6,9.6],[3.8,7.6],[5,6.4],[4.2,5.4],[0,5.4],[-4.2,5.4],[-5,6.4],[-3.8,7.6]]},{"shape":"line","points":[[-3.8,6.6],[-6,6.6],[-7.2,8.2]],"thick":1.15},{"shape":"line","points":[[-7.2,8.2],[-6.6,9.6]],"thick":0.9},{"shape":"line","points":[[3.8,6.6],[6,6.6],[7.2,8.2]],"thick":1.15},{"shape":"line","points":[[7.2,8.2],[6.6,9.6]],"thick":0.9}],"holes":[{"shape":"oval","size":[2,2.2],"at":[-1.5,9.6],"look":[1,-0.2]},{"shape":"oval","size":[2,2.2],"at":[1.6,9.6],"look":[1,-0.2]},{"shape":"line","points":[[-0.7,7.7],[0.1,7.4],[0.9,7.7]],"thick":0.55}]},
+  {"name":"arm 1","pin":{"to":"head","at":[-4,6.3],"swing":[-25,55]},"moves":"loose","shapes":[{"shape":"line","points":[[-4,6.3],[-4.5,3.8],[-4.6,2]],"thick":1.15},{"shape":"line","points":[[-4.6,2],[-5.6,0.6],[-6.7,0.6]],"thick":0.8}]},
+  {"name":"arm 2","pin":{"to":"head","at":[-2.4,6.3],"swing":[-25,55]},"moves":"loose","shapes":[{"shape":"line","points":[[-2.4,6.3],[-2.9,3.8],[-2.84,2]],"thick":1.15},{"shape":"line","points":[[-2.84,2],[-3.5999999999999996,0.6],[-4.699999999999999,0.6]],"thick":0.8}]},
+  {"name":"arm 3","pin":{"to":"head","at":[-0.8,6.3],"swing":[-25,55]},"moves":"loose","shapes":[{"shape":"line","points":[[-0.8,6.3],[-1.3,3.8],[-1.08,2]],"thick":1.15},{"shape":"line","points":[[-1.08,2],[-1.6,0.6],[-2.7,0.6]],"thick":0.8}]},
+  {"name":"arm 4","pin":{"to":"head","at":[0.8,6.3],"swing":[-55,25]},"moves":"loose","shapes":[{"shape":"line","points":[[0.8,6.3],[1.3,3.8],[1.08,2]],"thick":1.15},{"shape":"line","points":[[1.08,2],[1.6,0.6],[2.7,0.6]],"thick":0.8}]},
+  {"name":"arm 5","pin":{"to":"head","at":[2.4,6.3],"swing":[-55,25]},"moves":"loose","shapes":[{"shape":"line","points":[[2.4,6.3],[2.9,3.8],[2.84,2]],"thick":1.15},{"shape":"line","points":[[2.84,2],[3.5999999999999996,0.6],[4.699999999999999,0.6]],"thick":0.8}]},
+  {"name":"arm 6","pin":{"to":"head","at":[4,6.3],"swing":[-55,25]},"moves":"stick","shapes":[{"shape":"line","points":[[4,6.3],[4.5,3.8],[4.6,2]],"thick":1.15},{"shape":"line","points":[[4.6,2],[5.6,0.6],[6.7,0.6]],"thick":0.8}]}]},
+  {"name":"granny","height":9.6,"x":9,"voice":"old","parts":[
+  {"name":"body","shapes":[{"shape":"half","size":[9.4,5],"at":[0,4.2]},{"shape":"half","size":[8.4,2.4],"at":[0,2],"turn":180},{"shape":"oval","size":[3.4,2.8],"at":[0,7.9]},{"shape":"oval","size":[1.9,1.7],"at":[0,9.6]},{"shape":"line","points":[[-2.2,8.9],[2.2,10.3]],"thick":0.5},{"shape":"line","points":[[-3,2],[-4.6,1.4],[-5,0]],"thick":0.6},{"shape":"line","points":[[-1.6,1.4],[-2.6,0.8],[-2.8,0]],"thick":0.6},{"shape":"line","points":[[1.6,1.4],[2.6,0.8],[2.8,0]],"thick":0.6},{"shape":"line","points":[[3,2],[4.6,1.4],[5,0]],"thick":0.6}],"holes":[{"shape":"oval","size":[2.1,2],"at":[-1.7,4.7],"look":[-1,0]},{"shape":"oval","size":[2.1,2],"at":[1.4,4.7],"look":[-1,0]},{"shape":"line","points":[[-1.2,2.7],[0,2.2],[1.2,2.7]],"thick":0.5}]},
+  {"name":"left claw","pin":{"to":"body","at":[-3.6,3.4],"swing":[-25,45]},"moves":"stick","shapes":[{"shape":"line","points":[[-3.6,3.4],[-5.8,4.2],[-6.2,5.6]],"thick":1.1},{"shape":"blob","points":[[-7,5.4],[-8,7.4],[-7.2,9],[-6.6,7.4],[-6,9],[-4.9,7.4],[-5.4,5.4]]}]},
+  {"name":"right claw","pin":{"to":"body","at":[3.6,3.4],"swing":[-45,25]},"moves":"tight","shapes":[{"shape":"line","points":[[3.6,3.4],[5.8,4.2],[6.2,5.6]],"thick":1.1},{"shape":"blob","points":[[7,5.4],[8,7.4],[7.2,9],[6.6,7.4],[6,9],[4.9,7.4],[5.4,5.4]]}]}]},
+  {"name":"sweater","height":7,"x":1.4,"up":11,"voice":"squeaky","parts":[
+  {"name":"sweater","shapes":[{"shape":"polygon","points":[[-2.6,0],[2.6,0],[2.6,5],[3,6.4],[1.4,7],[-1.4,7],[-3,6.4],[-2.6,5]]}],"holes":[{"shape":"heart","size":[2,1.9],"at":[0,3.9]},{"shape":"polygon","points":[[-1.9,1.9],[-1.3,1.3],[-0.7,1.9],[-1.3,2.5]]},{"shape":"polygon","points":[[0.7,1.9],[1.3,1.3],[1.9,1.9],[1.3,2.5]]}]},
+  {"name":"left sleeve","pin":{"to":"sweater","at":[-2.1,5.8],"swing":[-8,80]},"moves":"loose","shapes":[{"shape":"polygon","points":[[-2.7,6.7],[-1.5,5.6],[-3.7,1.4],[-5.6,2.3]]}]},
+  {"name":"right sleeve","pin":{"to":"sweater","at":[2.1,5.8],"swing":[-80,8]},"moves":"loose","shapes":[{"shape":"polygon","points":[[2.7,6.7],[1.5,5.6],[3.7,1.4],[5.6,2.3]]}]}]}],
+"scenery": [
+  {"name":"seaweed","height":13,"x":-16,"shapes":[{"shape":"line","points":[[0,0],[0.8,3],[-0.6,6],[0.8,9],[0,13]],"thick":1.2},{"shape":"line","points":[[0.4,1],[2.4,3.4],[1.8,6],[2.8,8]],"thick":1},{"shape":"half","size":[4,1],"at":[0.6,0.2]}]},
+  {"name":"coral","height":7,"x":16,"shapes":[{"shape":"line","points":[[0,0],[0,3],[-1.6,6]],"thick":1.1},{"shape":"line","points":[[0,2.4],[1.8,4],[1.6,7]],"thick":1},{"shape":"line","points":[[-0.9,4.6],[0.2,6.8]],"thick":0.9},{"shape":"half","size":[4,1],"at":[0,0.2]}]},
+  {"name":"fish","height":3,"x":11,"up":19,"shapes":[{"shape":"oval","size":[4.4,2.8],"at":[0,0]},{"shape":"polygon","points":[[1.6,0],[3.8,1.6],[3.8,-1.6]]}],"holes":[{"shape":"oval","size":[0.8,0.8],"at":[-0.9,0.2]}]}],
+"play": [
+  {"who":"granny","do":"enter","says":"I made you a sweater, dear!","sound":"ding"},
+  {"who":"sweater","do":"pop","sound":"pop","crowd":"aww"},
+  {"who":"octopus","do":"jump","says":"Oh, Granny! It has two sleeves!"},
+  {"who":"octopus","do":"dance","crowd":"laugh"},
+  {"who":"granny","says":"I know. Only six to go."},
+  {"who":"granny","do":"nod","says":"See you in eight years!","sound":"squeak","crowd":"laugh"}]}

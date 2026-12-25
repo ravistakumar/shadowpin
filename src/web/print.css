@@ -1,0 +1,16 @@
+#paper { display: none; }
+@page { margin: 0; }
+@media print {
+  html, body { height: auto; background: #fff !important; overflow: visible; } body > :not(#paper) { display: none !important; }
+  #paper { display: block; }
+}
+#paper { color: #1b1a2e; font: 11.5pt/1.36 "Avenir Next", "Nunito Sans", "Segoe UI", system-ui, sans-serif; }
+#paper > div { position: relative; width: 19cm; height: 26.6cm; margin: 0.55cm auto 0; break-after: page; break-inside: avoid; overflow: hidden; print-color-adjust: exact; -webkit-print-color-adjust: exact; } #paper > div:last-child { break-after: auto; }
+#paper svg { display: block; } #paper h1, #paper h2 { font-family: Rockwell, "Rockwell Nova", "Roboto Slab", "Bookman Old Style", Georgia, serif; font-weight: 700; line-height: 1.08; letter-spacing: -.01em; margin: 0; } #paper h1 { font-size: 27pt; color: inherit; } #paper h2 { font-size: 21pt; margin-bottom: 0.2cm; } #paper h3 { font-size: 13pt; margin: 0.38cm 0 0.12cm; font-weight: 800; }
+#paper p { margin: 0; } #paper .line { font-size: 13pt; margin: 0.06cm 0 0.3cm; } #paper ul, #paper ol { margin: 0; padding-left: 0.55cm; } #paper li { margin-bottom: 0.08cm; } #paper .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7cm; } #paper figure { margin: 0; } #paper .small { font-size: 10pt; margin-top: 0.3cm; }
+#paper .top { display: grid; grid-template-columns: 1fr 11.4cm; gap: 0.5cm; } #paper .top h1 { overflow-wrap: anywhere; } #paper .top .line { margin-top: 0.3cm; } #paper .start h3:first-child { margin-top: 0.3cm; } #paper .joints { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7cm; margin-top: 0.25cm; } #paper .joints figure { display: flex; align-items: center; gap: 0.3cm; font-size: 10.5pt; line-height: 1.3; } #paper .joints svg { flex: none; width: 3.9cm; height: 2.1cm; }
+#paper .safe { margin-top: 0.35cm; border: 0.06cm solid #d3122e; border-radius: 0.25cm; padding: 0.22cm 0.35cm; font-size: 10.5pt; }
+#paper .pieces .key { position: absolute; left: 0; right: 0; bottom: 0.75cm; display: flex; flex-wrap: wrap; gap: 0 0.45cm; font-size: 8.5pt; line-height: 1.2; } #paper .key span { display: inline-flex; align-items: center; gap: 0.12cm; white-space: nowrap; } #paper .foot { position: absolute; left: 0; right: 0; bottom: 0.12cm; display: flex; justify-content: space-between; font-size: 9pt; font-weight: 700; }
+#paper .cast article { break-inside: avoid; } #paper .cast ul { list-style: none; padding: 0; margin-top: 0.25cm; } #paper .cast li b { display: inline-block; min-width: 0.5cm; } #paper .cast i { font-style: normal; color: #6f4700; }
+#paper .theatre .two { grid-template-columns: 9.6cm 1fr; align-items: end; margin-bottom: 0.3cm; } #paper .map { display: grid; grid-template-columns: 9cm 1fr; gap: 0.5cm; }
+#paper .script table { width: 100%; border-collapse: collapse; margin: 0.4cm 0; } #paper .script td { border-top: 0.03cm solid #1b1a2e; padding: 0.17cm 0.2cm 0.17cm 0; vertical-align: top; } #paper .script td:first-child { width: 0.8cm; font-weight: 800; } #paper .script td:nth-child(2) { width: 8.4cm; } #paper .script q { font-size: 14pt; line-height: 1.25; }

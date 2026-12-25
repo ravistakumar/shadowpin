@@ -1,0 +1,27 @@
+
+  {"name":"The Midnight Concert","line":"Tickets are free. Shoes are welcome.","light":"#ffd46a","music":"jolly",
+"puppets": [
+  {"name":"cat","height":13,"x":-6,"voice":"high","parts":[
+  {"name":"body","shapes":[{"shape":"blob","points":[[-3.2,0],[-3.7,3],[-2.4,6.4],[-0.4,8.4],[1.8,8.2],[2.6,5],[2.8,1],[3.6,0.4],[3.4,0]]}],"holes":[{"shape":"star","size":[1.9,1.9],"at":[-0.6,4.2]}]},
+  {"name":"head","pin":{"to":"body","at":[0.1,7.5],"swing":[-20,24]},"moves":"tight","shapes":[{"shape":"line","points":[[0.1,7.5],[0.5,9]],"thick":1.5},{"shape":"oval","size":[2.9,1.6],"at":[3.3,9.3]},{"shape":"oval","size":[5.4,4.4],"at":[1,10.2]},{"shape":"polygon","points":[[-1.6,11],[-1.4,14],[0.6,12.2]]},{"shape":"polygon","points":[[1.6,12.2],[3.5,13.9],[3.5,10.8]]},{"shape":"line","points":[[3.4,9.7],[6.2,10.9]],"thick":0.5},{"shape":"line","points":[[3.4,9.6],[6.5,9.9]],"thick":0.5}],"holes":[{"shape":"half","size":[1.3,0.8],"at":[0.1,10.7]},{"shape":"half","size":[1.3,0.8],"at":[2.2,10.7]}]},
+  {"name":"jaw","pin":{"to":"head","at":[1.7,8.7],"swing":[0,38]},"moves":"talk","shapes":[{"shape":"blob","points":[[1.2,9.1],[3,9],[4.4,8.7],[4.3,7.9],[3,7.6],[1.5,7.9]]}]},
+  {"name":"tail","pin":{"to":"body","at":[-2.6,1.6],"swing":[-40,40]},"moves":"tight","shapes":[{"shape":"line","points":[[-2.6,1.6],[-5.2,1.2],[-6.8,3],[-6,5.4],[-7,7.2]],"thick":1.1}]},
+  {"name":"paw","pin":{"to":"body","at":[1.6,6.2],"swing":[-90,20]},"moves":"stick","shapes":[{"shape":"line","points":[[1.6,6.2],[4,4.6]],"thick":1.2},{"shape":"oval","size":[1.7,1.5],"at":[4.2,4.5]}]}]},
+  {"name":"owl","height":8.4,"x":11,"up":8.4,"voice":"old","parts":[
+  {"name":"body","shapes":[{"shape":"blob","points":[[-2.6,0.6],[-3.2,4],[-3,7],[-2.9,9.4],[-1.2,8.3],[1.2,8.3],[2.9,9.4],[3,7],[3.2,4],[2.6,0.6],[0,0]]}],"holes":[{"shape":"oval","size":[2.1,2.1],"at":[-1.4,6.4],"look":[-1,-0.2]},{"shape":"oval","size":[2.1,2.1],"at":[1.4,6.4],"look":[-1,-0.2]},{"shape":"triangle","size":[0.8,0.9],"at":[0,5],"turn":180},{"shape":"line","points":[[-1.2,3],[-0.6,2.5],[0,3]],"thick":0.5},{"shape":"line","points":[[0.5,1.9],[1.1,1.4],[1.7,1.9]],"thick":0.5}]},
+  {"name":"left wing","pin":{"to":"body","at":[-2.2,4.4],"swing":[-5,80]},"moves":"stick","shapes":[{"shape":"drop","size":[2.4,5],"at":[-3.2,2.6],"turn":14}]},
+  {"name":"right wing","pin":{"to":"body","at":[2.2,4.4],"swing":[-80,5]},"moves":"loose","shapes":[{"shape":"drop","size":[2.4,5],"at":[3.2,2.6],"turn":-14}]}]},
+  {"name":"boot","height":6,"x":3,"voice":"low","parts":[
+  {"name":"boot","shapes":[{"shape":"blob","points":[[-1.6,6],[1.2,6],[1.1,3],[3.8,2],[4.2,0.4],[3.6,0],[-1.7,0],[-1.9,1.4]]},{"shape":"box","size":[3.4,1],"at":[-0.2,5.8]}],"holes":[{"shape":"star","size":[1.4,1.4],"at":[-0.3,2]}]},
+  {"name":"lace","pin":{"to":"boot","at":[0.4,4.2],"swing":[-60,50]},"moves":"loose","shapes":[{"shape":"line","points":[[0.4,4.2],[2.4,4.4],[3.4,3.4],[4.6,3.6]],"thick":0.55}]}]}],
+"scenery": [
+  {"name":"branch","height":4.2,"x":12,"up":6.4,"shapes":[{"shape":"line","points":[[-5.4,1],[-1,0.8],[3,1.2],[6.4,0.6]],"thick":1.1},{"shape":"drop","size":[1.4,2.4],"at":[-5.2,1.9],"turn":-40},{"shape":"drop","size":[1.3,2.2],"at":[-3.6,0],"turn":170}]},
+  {"name":"fence","height":5,"x":-14,"shapes":[{"shape":"box","size":[1.4,4],"at":[-2.6,2]},{"shape":"triangle","size":[1.4,1.2],"at":[-2.6,4.5]},{"shape":"box","size":[1.4,4],"at":[0,2]},{"shape":"triangle","size":[1.4,1.2],"at":[0,4.5]},{"shape":"box","size":[1.4,4],"at":[2.6,2]},{"shape":"triangle","size":[1.4,1.2],"at":[2.6,4.5]},{"shape":"box","size":[7,0.8],"at":[0,3]},{"shape":"box","size":[7,0.8],"at":[0,1.2]}]},
+  {"name":"moon","height":7,"x":0,"up":15.5,"shapes":[{"shape":"oval","size":[7,7],"at":[0,0]}],"holes":[{"shape":"oval","size":[5.6,5.6],"at":[0,0],"color":"#fff6c4"}]}],
+"play": [
+  {"who":"cat","do":"bow","says":"I shall now sing.","crowd":"clap"},
+  {"who":"cat","do":"dance","says":"Mrrraaaoooooow!","sound":"trumpet"},
+  {"who":"owl","do":"shake","says":"Oh no. Not again."},
+  {"who":"boot","do":"tumble","to":[3,0],"sound":"splat","crowd":"gasp"},
+  {"who":"cat","do":"jump","says":"They love me!"},
+  {"who":"cat","do":"wave","says":"Nine shoes! One more, and I open a shop.","sound":"ding","crowd":"laugh"}]}

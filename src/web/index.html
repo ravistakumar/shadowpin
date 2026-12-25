@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>shadowpin: shadow puppet shows from any AI</title>
+<meta name="description" content="Ask any AI for a shadow puppet show. Watch it, grab the puppets, then print them with every joint in the right place. Free.">
+<meta property="og:title" content="Grab a shadow and make it dance">
+<meta property="og:description" content="Then print the puppets, with every joint in the right place. Free, works with any chatbot.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3134'/%3E%3Crect x='4' y='6' width='24' height='20' rx='2' fill='%23ffb84a'/%3E%3Cpath d='M9 26V15l-2-6 5 3h6l5-3-2 6v11z' fill='%231a0808'/%3E%3Ccircle cx='13' cy='17' r='1.7' fill='%23ffe2a0'/%3E%3Ccircle cx='18' cy='17' r='1.7' fill='%23ffe2a0'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="stage" role="img" tabindex="0" aria-label="A shadow theatre"></canvas>
+<div id="words"><p id="what">Ask any AI for a shadow show, then print it.</p><h2 id="title"></h2><p id="line"></p></div>
+<p id="said" class="unseen" aria-live="polite"></p>
+<div id="controls"><button id="go">Play the show</button><button id="big" aria-pressed="false">Make it huge</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<nav id="shelf" aria-label="Example plays"></nav>
+<aside id="panel">
+  <header>
+    <h1>shadowpin</h1>
+    <p>Ask any AI for a shadow puppet show. Watch it here, then print the puppets and pin them together.</p>
+  </header>
+  <section>
+    <h2>1. What is the show about?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this show">
+      <label><input type="radio" name="mode" value="new" checked><span>A new show</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2>2. Bring back the answer</h2>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request for my AI</button>
+      <ul></ul>
+    </div>
+  </section>
+  <section>
+    <h2>3. Make it for real</h2>
+    <button id="print">Print the puppets</button>
+    <p id="facts" class="hint"></p>
+    <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
+    <p class="hint">Children need a grown-up for the craft knife. Use an LED lamp, never a candle near paper.</p>
+  </section>
+</aside>
+<div id="paper"></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

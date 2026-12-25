@@ -1,0 +1,41 @@
+:root { --tall: max(88svh, 540px); --ink: #fff1d2; --soft: #a9c5c2; --panel: #0d2f33; --field: #06191c; --amber: #ffb84a; --slab: Rockwell, "Rockwell Nova", "Roboto Slab", "Bookman Old Style", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { font: 16px/1.45 "Avenir Next", "Nunito Sans", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #061417; overflow: hidden; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#panel { position: fixed; left: 0; top: 0; bottom: 0; width: 372px; overflow-y: auto; background: var(--panel); padding: 26px 26px 28px; scrollbar-width: none; }
+h1 { font: 700 44px/1 var(--slab); letter-spacing: -.035em; color: var(--amber); }
+header p { margin-top: 10px; font-size: 16.5px; line-height: 1.32; }
+section { margin-top: 24px; } #panel h2 { font: 700 19px/1.2 var(--slab); margin-bottom: 10px; } h3 { font-size: 15px; }
+textarea { font: inherit; color: var(--ink); width: 100%; border: 0; border-radius: 6px; padding: 11px 13px; background: var(--field); resize: vertical; }
+textarea::placeholder { color: #8fb0ad; opacity: 1; } #answer { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } #stage:focus-visible { outline-offset: -4px; }
+button { font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; border: 2px solid #3d6d6e; background: none; border-radius: 6px; padding: 9px 14px; min-height: 46px; }
+button:hover { border-color: var(--amber); } button:disabled { opacity: .5; cursor: default; }
+.main, #go { background: var(--amber); border-color: var(--amber); color: #241004; } .main:hover:not(:disabled), #go:hover { background: #ffd07f; border-color: #ffd07f; }
+#copy, #print { width: 100%; margin-top: 8px; } #print { margin-top: 0; }
+.hint { font-size: 14px; color: var(--soft); margin-top: 9px; } .hint a { color: var(--amber); font-weight: 700; }
+.row { display: flex; gap: 8px; margin-top: 12px; } .row button { flex: 1; padding: 9px 6px; white-space: nowrap; font-size: 15px; }
+.switch { display: flex; border-radius: 6px; margin-bottom: 8px; background: var(--field); } .switch label { flex: 1; text-align: center; cursor: pointer; } .switch input { position: absolute; opacity: 0; }
+.switch span { display: block; padding: 9px 4px; font-size: 14px; font-weight: 700; border-radius: 6px; color: var(--soft); } .switch input:checked + span { background: #2b6163; color: #fff; } .switch input:focus-visible + span { outline: 3px solid #fff; }
+#trouble { margin-top: 10px; border-radius: 6px; padding: 13px 15px; background: #ffe0a3; color: #3a1a04; font-size: 14px; } #fix { margin-top: 8px; color: inherit; border-color: #a86b17; } #trouble ul { padding-left: 18px; margin-top: 10px; overflow-wrap: anywhere; }
+#words { position: fixed; left: 372px; right: 0; top: 20px; text-align: center; padding: 0 24px; pointer-events: none; } #title { font: 700 clamp(26px, 3vw, 42px)/1.08 var(--slab); letter-spacing: -.02em; } #what { display: none; } #line { font-size: 17px; color: var(--soft); margin-top: 4px; text-wrap: balance; }
+#controls { position: fixed; left: 372px; right: 0; bottom: 84px; display: flex; gap: 10px; justify-content: center; pointer-events: none; } #controls button { pointer-events: auto; }
+#go { font: 700 20px/1 var(--slab); padding: 12px 30px; min-height: 56px; white-space: nowrap; } #big { background: #061417e0; min-height: 56px; white-space: nowrap; } #big[aria-pressed=true] { border-color: var(--amber); color: var(--amber); }
+#sound { flex: none; width: 56px; height: 56px; padding: 13px; background: #061417e0; } #sound svg { display: block; width: 100%; }
+#shelf { position: fixed; left: 372px; right: 0; bottom: 16px; display: flex; gap: 8px; justify-content: center; pointer-events: none; } #shelf button { pointer-events: auto; width: 54px; height: 54px; padding: 0; font-size: 28px; line-height: 1; border: 0; background: #123d41; } #shelf button:hover { background: #1f5d60; } #shelf button[aria-current=true] { background: var(--amber); }
+.filming #words, .filming #shelf, .filming #controls { visibility: hidden; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#toast { position: fixed; opacity: 0; pointer-events: none; transform: translate(-50%, -16px); background: #fff1d2; color: #241004; padding: 12px 20px; border-radius: 6px; font-weight: 700; transition: transform .25s, opacity .25s; max-width: calc(100vw - 32px); width: max-content; z-index: 5; left: calc(50% + 186px); top: 22px; text-align: center; } #toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 820px) {
+  body { overflow: auto; height: auto; } #stage { position: absolute; height: var(--tall); } #words { position: absolute; left: 0; top: 14px; padding: 0 14px; } #what { display: block; font-size: 14px; font-weight: 600; color: var(--amber); margin-bottom: 8px; } #title { font-size: 27px; } #line { font-size: 15px; }
+  #controls { position: absolute; left: 0; bottom: auto; top: calc(var(--tall) - 134px); gap: 8px; } #shelf { position: absolute; left: 0; bottom: auto; top: calc(var(--tall) - 66px); gap: 6px; } #shelf button { width: 50px; height: 50px; } #go { padding: 12px 18px; font-size: 19px; } #big { padding: 9px 12px; }
+  .quiet #sound { display: none; }
+  #panel { position: relative; width: 100%; margin-top: var(--tall); padding: 30px 18px 48px; overflow: visible; } textarea, #answer { font-size: 16px; } #toast { left: 50%; top: auto; bottom: 20px; }
+}
+@media (min-width: 821px) and (max-height: 830px) { #panel { padding: 18px 26px; } section { margin-top: 17px; } header p { margin-top: 7px; } .row { margin-top: 9px; } }
+/* a phone lying on its side */
+@media (min-width: 821px) and (max-height: 540px) { #words { top: 8px; } #title { font-size: 20px; } #line { display: none; } #controls { bottom: 6px; left: auto; right: 10px; flex-direction: column; } #go { font-size: 16px; min-height: 44px; padding: 8px 12px; } #big { min-height: 44px; font-size: 14px; } #sound { width: 44px; height: 44px; min-height: 44px; padding: 9px; } #shelf { bottom: 6px; right: 176px; gap: 5px; } #shelf button { width: 38px; height: 38px; min-height: 38px; font-size: 20px; } }
+@media (max-width: 350px) { #shelf { gap: 3px; } #shelf button { width: 47px; height: 47px; } #go { padding: 12px 12px; font-size: 17px; } #big { font-size: 14px; padding: 9px 8px; } #sound { width: 50px; } }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }

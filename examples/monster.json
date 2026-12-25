@@ -1,0 +1,23 @@
+
+  {"name":"The Monster in the Castle","line":"It is enormous. It is terrible. It is a bit hungry.","light":"#ffb13d","music":"spooky",
+"puppets": [
+  {"name":"knight","height":14,"x":-12.4,"voice":"high","parts":[
+  {"name":"body","shapes":[{"shape":"blob","points":[[-1.9,4.6],[-2.3,7],[-1.5,9],[1.4,9],[2.2,7],[1.8,4.6]]},{"shape":"box","size":[4.2,1.2],"at":[0,4.7]},{"shape":"oval","size":[4,4.2],"at":[0.1,10.6]},{"shape":"polygon","points":[[0.4,11.6],[3.1,10.6],[2.1,8.9],[0.2,8.9]]},{"shape":"blob","points":[[-0.6,12.4],[-1.2,14.2],[-3.4,15.2],[-4.6,13.6],[-4.3,11.4],[-3.5,13],[-2,13],[-1.4,11.8]]}],"holes":[{"shape":"box","size":[2.2,0.62],"at":[1,10.9],"turn":8},{"shape":"heart","size":[1.4,1.4],"at":[-0.95,6.7]}]},
+  {"name":"left leg","pin":{"to":"body","at":[-1.25,4.6],"swing":[-35,35]},"moves":"loose","shapes":[{"shape":"line","points":[[-1.25,4.6],[-1.35,1]],"thick":1.4},{"shape":"blob","points":[[-2.15,0],[-2.05,1.3],[-0.85,1.5],[0.45,0.7],[0.55,0]]}]},
+  {"name":"right leg","pin":{"to":"body","at":[1.25,4.6],"swing":[-35,35]},"moves":"loose","shapes":[{"shape":"line","points":[[1.25,4.6],[1.35,1]],"thick":1.4},{"shape":"blob","points":[[0.55,0],[0.65,1.3],[1.85,1.5],[3.15,0.7],[3.25,0]]}]},
+  {"name":"sword arm","pin":{"to":"body","at":[0.4,8],"swing":[-60,50]},"moves":"stick","shapes":[{"shape":"line","points":[[0.4,8],[3.6,6.6]],"thick":1.3},{"shape":"line","points":[[3.1,5.2],[4.3,8]],"thick":0.6},{"shape":"line","points":[[3.4,6.5],[6.6,13]],"thick":0.75},{"shape":"polygon","points":[[6.1,12.6],[7.05,12.2],[7,14]]}]}]},
+  {"name":"monster","height":10.4,"x":8.2,"voice":"growly","parts":[
+  {"name":"body","shapes":[{"shape":"blob","points":[[-3,0.5],[-3.4,3],[-2.4,5.6],[0,6.2],[2.4,5.6],[3.4,3],[3,0.5],[0,0]]},{"shape":"oval","size":[5.8,4.6],"at":[0,7.2]},{"shape":"blob","points":[[-2.5,8],[-4.1,10],[-4.7,12.8],[-3.5,13.2],[-2.9,12],[-2.1,12.1],[-1.1,10.4],[-0.5,8.6]]},{"shape":"blob","points":[[2.5,8],[4.1,10],[4.7,12.8],[3.3,13.2],[1.6,11.4],[0.5,8.6]]},{"shape":"polygon","points":[[-1.2,9.1],[-0.75,10.7],[-0.2,9.6],[0.3,10.9],[0.6,9.6],[1.2,10.3],[1.3,9]]},{"shape":"oval","size":[2.4,1],"at":[-1.7,0.3]},{"shape":"oval","size":[2.4,1],"at":[1.7,0.3]}],"holes":[{"shape":"oval","size":[1.6,1.7],"at":[-1.3,7.9],"look":[-1,-0.3]},{"shape":"oval","size":[1.6,1.7],"at":[1.1,7.9],"look":[-1,-0.3]},{"shape":"polygon","points":[[-1.7,6.4],[-1.1,6.55],[-0.75,5.9],[-0.35,6.6],[0.35,6.6],[0.75,5.9],[1.1,6.55],[1.7,6.4],[1,5.1],[-1,5.1]]}]},
+  {"name":"left arm","pin":{"to":"body","at":[-2.3,4.6],"swing":[-30,14]},"moves":"stick","shapes":[{"shape":"line","points":[[-2.3,4.6],[-4.4,5],[-5.6,7]],"thick":1.2},{"shape":"polygon","points":[[-5,6],[-6.6,6.5],[-8.1,7.7],[-6.7,7.8],[-7.2,9.2],[-5.8,8.2],[-5.3,9.4],[-4.8,8],[-3.5,8.5],[-4.2,6.4]]}]},
+  {"name":"right arm","pin":{"to":"body","at":[2.3,4.6],"swing":[-70,20]},"moves":"tight","shapes":[{"shape":"line","points":[[2.3,4.6],[4.4,5],[5.6,7]],"thick":1.2},{"shape":"polygon","points":[[5,6],[6.6,6.5],[8.1,7.7],[6.7,7.8],[7.2,9.2],[5.8,8.2],[5.3,9.4],[4.8,8],[3.5,8.5],[4.2,6.4]]}]},
+  {"name":"tail","pin":{"to":"body","at":[2.4,1.4],"swing":[-30,30]},"moves":"tight","shapes":[{"shape":"line","points":[[2.4,1.4],[4.6,0.9],[6.4,2],[7.6,1.6],[8.4,3]],"thick":0.7}]}]}],
+"scenery": [
+  {"name":"arch window","height":11,"x":-15,"up":8,"shapes":[{"shape":"box","size":[6,6],"at":[0,2]},{"shape":"half","size":[6,4],"at":[0,6]},{"shape":"box","size":[7.4,1],"at":[0,-1.2]}],"holes":[{"shape":"polygon","points":[[-2.3,-0.2],[-0.35,-0.2],[-0.35,3],[-2.3,3]],"color":"#7fd0ff"},{"shape":"polygon","points":[[0.35,-0.2],[2.3,-0.2],[2.3,3],[0.35,3]],"color":"#7fd0ff"},{"shape":"polygon","points":[[-2.3,3.7],[-0.35,3.7],[-0.35,7],[-1.6,6.5],[-2.3,5.4]],"color":"#7fd0ff"},{"shape":"polygon","points":[[0.35,3.7],[2.3,3.7],[2.3,5.4],[1.6,6.5],[0.35,7]],"color":"#7fd0ff"}]},
+  {"name":"candle","height":7,"x":16,"shapes":[{"shape":"box","size":[1.6,4.6],"at":[0,2.6]},{"shape":"drop","size":[2.3,3.6],"at":[0,6.7]},{"shape":"half","size":[4.6,1.2],"at":[0,0.4]},{"shape":"line","points":[[1.4,0.8],[2.6,1.6],[1.6,2.4]],"thick":0.6}],"holes":[{"shape":"drop","size":[0.9,1.5],"at":[0,6.2],"color":"#ff5a2c"}]}],
+"play": [
+  {"who":"monster","do":"loom","says":"WHO DARES TO WAKE ME?","sound":"thunder","crowd":"gasp"},
+  {"who":"knight","do":"shake","says":"P-p-please don't eat me!","sound":"rattle"},
+  {"who":"monster","do":"wave","says":"Come closer..."},
+  {"who":"monster","do":"shrink","sound":"drumroll"},
+  {"who":"monster","do":"jump","says":"...do you have any cheese?","sound":"squeak","crowd":"laugh"},
+  {"who":"knight","do":"fall","sound":"crash","crowd":"laugh"}]}

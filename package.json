@@ -1,0 +1,15 @@
+{
+  "name": "shadowpin",
+  "version": "0.1.0",
+  "description": "Ask any AI for a shadow puppet show, with jointed puppets to watch, grab, print and pin together.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "shadowpin": "bin/shadowpin.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "shadowpin.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/puppet.test.mjs test/play.test.mjs test/print.test.mjs test/recipe.test.mjs test/tools.test.mjs"
+  }
+}
