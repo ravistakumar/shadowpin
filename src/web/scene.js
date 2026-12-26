@@ -43,7 +43,7 @@ export class Theatre {
     for (const g of groups) this.shadow(x, g.dolls, g.big, k, sway);
     x.globalCompositeOperation = "source-over"; const edge = x.createLinearGradient(s.x, 0, s.x + s.w, 0); edge.addColorStop(0, "rgba(30,8,0,.55)"); edge.addColorStop(0.09, "rgba(30,8,0,0)"); edge.addColorStop(0.91, "rgba(30,8,0,0)"); edge.addColorStop(1, "rgba(30,8,0,.55)"); x.fillStyle = edge; x.fillRect(s.x, s.y, s.w, s.h); x.restore();
     if (held) this.hand(x, held);
-    this.frame(x, open, f); if (talk) this.words(x, talk); this.audience(x, f * (0.3 + 0.7 * open));
+    this.frame(x, open, f); this.audience(x, f * (0.3 + 0.7 * open)); if (talk) this.words(x, talk);
   }
   // The lamp is not a point, so a puppet away from the sheet gets a soft edge: the same shadow many times, a little apart.
   shadow(x, dolls, big, k, sway) {

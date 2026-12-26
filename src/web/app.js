@@ -6,6 +6,7 @@ import { GIANT, STAGE, poseAt } from "../core/play.js";
 import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { Theatre, SLAB } from "./scene.js";
 import { awake, band, crowd, deed, effect, isMuted, mute, say, tape, wake, whee } from "./sound.js";
+import { copyNow, send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), brush = canvas.getContext("2d"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,14 +14,8 @@ const theatre = new Theatre(calm), clamp = (v, a, b) => Math.max(a, Math.min(b, 
 let current = null, report = null, company = null, problems = [], failed = null, link = "", film = null, on = null, open = 0, held = null, last = null, free = new Map(), told = 0;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3400); }
-async function copy(value, done) {
-  try { await navigator.clipboard.writeText(value); } catch {
-    const t = document.createElement("textarea"); t.value = value; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove();
-    if (!ok) { toast("Your browser didn't allow copying."); return; }
-  }
-  toast(done);
-}
-function trouble(title, list, { fixable = true } = {}) {
+const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("shadowpin");
+function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : "";
   problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
 }
@@ -97,7 +92,7 @@ function openRecipe(input, { key = null, shared = false } = {}) {
   let recipe, r;
   try { recipe = parseRecipe(input); r = judge(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
-    trouble("Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["shadowpin couldn't read this. Ask your AI for simpler puppets."], { fixable: !shared }); return false;
+    trouble(typeof input === "string" && !input.includes("{") ? "That isn't a show yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["shadowpin couldn't read this. Ask your AI for simpler puppets."], { fixable: !shared }); return false;
   }
   release(); on = null; failed = null; current = recipe; report = r; company = new Company(r.show, r.play); last = null; free.clear(); theatre.load(r.show);
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); trouble(r.works ? "" : "Almost. Send your AI this:", r.problems);
@@ -108,12 +103,13 @@ function openRecipe(input, { key = null, shared = false } = {}) {
 
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our dog Biscuit steals a sausage from a very serious wizard", change: "Make the knight a chicken, with a funnier ending" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
-$("copy").onclick = () => copy(mode() === "change" && current ? changePrompt($("wish").value, plain(current)) : chatPrompt($("wish").value), "Copied. Now paste it into your AI.");
-$("fix").onclick = () => copy(fixPrompt(problems, failed ?? plain(current)), "Copied. Paste it into the same chat.");
+const travel = chatTrip({ shelf: kept, say: toast, request: () => mode() === "change" && current ? changePrompt($("wish").value, plain(current)) : chatPrompt($("wish").value), answer: async (t) => { $("answer").value = t; await readAnswer(); if (!$("trouble").hidden) $("trouble").scrollIntoView({ block: "center" }); } });
+$("fix").onclick = () => travel.leave($("fix").dataset.again ? chatPrompt($("wish").value) : fixPrompt(problems, failed ?? plain(current)));
 let typing;
 function readAnswer() {
   if (film) return; if (!$("answer").value.trim()) { failed = null; trouble("", []); return; }
-  if (openRecipe($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); toast(problems.length ? "Almost. Copy the fix request for your AI." : "Curtain up!"); }
+  if (travel.own($("answer").value)) return;
+  if (openRecipe($("answer").value)) { travel.home(!problems.length); if (!problems.length) { kept.keep({ name: String(current?.name ?? current?.recipe?.name ?? document.title), text: $("answer").value }); showMine("mine0"); } history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); toast(problems.length ? "Almost. Copy the fix request for your AI." : "Curtain up!"); }
 }
 $("answer").addEventListener("paste", () => { wake(); setTimeout(readAnswer); });
 $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
@@ -159,7 +155,7 @@ async function unpack(s) {
 // The link is made as soon as a play opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; link = ""; if (online) pack(plain(r)).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#play=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) copy(link, "Link copied. Send it to someone who loves a show."); else if (current) copy(JSON.stringify(plain(current)), "Copied. Your friend can paste it into step 2."); };
+$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Send it to someone who loves a show.", say: toast }); else if (current) copy(JSON.stringify(plain(current)), "Copied. Your friend can paste it into step 2."); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new show."], { fixable: false });
 async function fromLink() {
   if (!location.hash.startsWith("#play=")) return false; const m = location.hash.match(/^#play=([\w-]+)$/) ?? [];
@@ -168,10 +164,23 @@ async function fromLink() {
 addEventListener("hashchange", fromLink);
 
 const FACES = { monster: "👹", pizza: "💀", rex: "🦖", cat: "🐈", sweater: "🐙", yoga: "🦩" };
+// Your own come first. They are kept in this browser only.
+function showMine(now = "") {
+  $("shelf").querySelectorAll("[data-mine]").forEach((b) => b.remove()); $("forget").hidden = !kept.list().length && !kept.wish;
+  const at = $("shelf").querySelector("button:not(#begin)"); if (now) for (const b of $("shelf").querySelectorAll("button")) b.setAttribute("aria-current", "false");
+  kept.list().filter((o) => typeof o.text === "string" && typeof o.name === "string").forEach((o, i) => {
+    const b = document.createElement("button"); b.dataset.key = b.dataset.mine = `mine${i}`; b.title = o.name; b.setAttribute("aria-label", o.name); b.append(Object.assign(document.createElement("span"), { textContent: "⭐" })); b.append(false ? o.name : Object.assign(document.createElement("small"), { textContent: o.name }));
+    b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; openRecipe(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
+  });
+}
+$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; wake(); history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; openRecipe(r, { key }); setTimeout(label, 120); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; $("shelf").append(b);
 }
+// On a phone the first screen starts with a way to make your own.
+{ const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), Object.assign(document.createElement("small"), { textContent: "Make your own" })); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
+showMine();
 const given = $("play-recipe"); // set when an AI agent saved this page with a play inside
 if (!(await fromLink())) { const broken = location.hash.startsWith("#play="), [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && openRecipe(given.textContent, { shared: true }))) openRecipe(r, { key }); if (broken) brokenLink(); }
 requestAnimationFrame(tick);

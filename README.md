@@ -15,8 +15,8 @@ Six shows are included. A dinosaur who can't reach his ice cream. A skeleton who
 ## Make one
 
 1. [Open shadowpin](https://ravistakumar.github.io/shadowpin/).
-2. Say what the show is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back, and the curtain opens. Grab a puppet by the arm and shake it. Press **Make it huge** to hold it close to the lamp.
+2. Say what the show is about and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back and press **Paste the answer**, and the curtain opens. Grab a puppet by the arm and shake it. Press **Make it huge** to hold it close to the lamp.
 4. Press **Print the puppets**. The first page shows how to make them.
 
 The whole app is one file, so you can also keep it: open [`shadowpin.html`](shadowpin.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. shadowpin itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.

@@ -10,6 +10,6 @@
   "files": ["bin", "src", "examples", "skills", "shadowpin.html"],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/puppet.test.mjs test/play.test.mjs test/print.test.mjs test/recipe.test.mjs test/tools.test.mjs"
+    "test": "node --test test/puppet.test.mjs test/play.test.mjs test/print.test.mjs test/recipe.test.mjs test/tools.test.mjs test/chat.test.mjs"
   }
 }
