@@ -92,7 +92,7 @@ function openRecipe(input, { key = null, shared = false } = {}) {
   let recipe, r;
   try { recipe = parseRecipe(input); r = judge(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
-    trouble(typeof input === "string" && !input.includes("{") ? "That isn't a show yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["shadowpin couldn't read this. Ask your AI for simpler puppets."], { fixable: !shared }); return false;
+    trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a show yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["shadowpin couldn't read this. Ask your AI for simpler puppets."], { fixable: !shared }); return false;
   }
   release(); on = null; failed = null; current = recipe; report = r; company = new Company(r.show, r.play); last = null; free.clear(); theatre.load(r.show);
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); trouble(r.works ? "" : "Almost. Send your AI this:", r.problems);
