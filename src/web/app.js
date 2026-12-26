@@ -120,7 +120,7 @@ const tidyFace = (n) => STARS[n] ?? "🎭", maker = bench({ box: $("bench"), sta
 function make(on) { making = on; document.body.classList.toggle("making", on); if (on) { $("send").hidden = true; visit(false); } else { $("what").textContent = WHAT; $("yours").textContent = "Edit"; } }
 $("yours").onclick = () => { if (film || !company) return; wake(); if (problems.length) { toast("This show needs a fix first. See step 2."); return; } if (on) stop(); release(); told = 2; const key = $("shelf").querySelector("[aria-current=true]")?.dataset.key ?? null; was = { recipe: plain(current), key }; make(true); maker.start(plain(current), !!key?.startsWith("mine")); if (innerWidth <= 820) scrollTo({ top: 0 }); };
 $("done").onclick = () => { const r = maker.done(); make(false); if (!r) { openRecipe(was.recipe, { key: was.key }); $("yours").textContent = was.key?.startsWith("mine") ? "Edit" : "Make your own"; return; } { kept.keep({ name: current.name, text: JSON.stringify(plain(current)) }); history.replaceState(null, "", location.pathname + location.search); showMine("mine0"); $("send").hidden = false; } start(); };
-$("send").onclick = () => $("share").onclick(); $("yours2").onclick = () => $("yours").onclick();
+$("yours2").onclick = () => $("yours").onclick();
 
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our dog Biscuit steals a sausage from a very serious wizard", change: "Make the knight a chicken, with a funnier ending" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
@@ -176,7 +176,10 @@ async function unpack(s) {
 // The link is made as soon as a play opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; link = ""; if (online) pack(plain(r)).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#play=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Send it to someone who loves a show.", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(plain(current)), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
+const share = (say) => { if (link) send({ title: document.title, url: link, copied: "Link copied. Send it to someone who loves a show.", say }); else if (current) send({ title: document.title, text: JSON.stringify(plain(current)), copied: "Copied. Your friend can paste it into step 2.", say }); };
+$("share").onclick = () => share(toast);
+// "Send it" answers on the button itself, so no message covers the card or the show.
+$("send").onclick = () => share((m) => { const b = $("send"); if (!m.startsWith("Link copied")) { toast(m); return; } b.textContent = "Link copied"; clearTimeout(share.timer); share.timer = setTimeout(() => { b.textContent = "Send it"; }, 3000); });
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new show."], { fixable: false });
 async function fromLink() {
   if (!location.hash.startsWith("#play=")) return false; const m = location.hash.match(/^#play=([\w-]+)$/) ?? [];
