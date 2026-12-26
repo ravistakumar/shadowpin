@@ -4,7 +4,9 @@
 
 **[Open shadowpin](https://ravistakumar.github.io/shadowpin/)** on your phone or computer. Nothing to install, no account.
 
-![A knight with a big sword trembles in front of a huge blurry monster. The monster comes closer to the sheet, shrinks, and turns out to be tiny and asks for cheese. The knight faints](docs/demo.gif)
+[![Someone types an idea into shadowpin, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a shadow theatre opens and a skeleton gets a pizza from a snail. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>26 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/pizza.json).</sub>
 
 Your AI is good at jokes and bad at joints. So shadowpin splits the job. The AI writes a short play and draws the puppets from simple shapes. shadowpin puts a hole in the right spot of both parts, with enough card around it. It finds out how far every arm can swing before it hits something, and where the sticks go. Then it performs the play for you.
 
@@ -13,13 +15,24 @@ Six shows are included. A dinosaur who can't reach his ice cream. A skeleton who
 ## Make one
 
 1. [Open shadowpin](https://ravistakumar.github.io/shadowpin/).
-2. Say what the show is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+2. Say what the show is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the answer back, and the curtain opens. Grab a puppet by the arm and shake it. Press **Make it huge** to hold it close to the lamp.
-4. Print the puppets. The first page shows how to make them.
+4. Press **Print the puppets**. The first page shows how to make them.
 
 The whole app is one file, so you can also keep it: open [`shadowpin.html`](shadowpin.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. shadowpin itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![A shadow theatre with teal curtains. A skeleton holds out his hand to a snail with a pizza box on its shell, and a small audience watches](docs/page.png)
+![A knight with a big sword trembles in front of a huge blurry monster. The monster comes closer to the sheet, shrinks, and turns out to be tiny and asks for cheese. The knight faints](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[shadowpin<br/>puts the joints in the right place]
+    C -->|good| D[Watch the show, print the puppets]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## Making it for real
 
@@ -61,6 +74,9 @@ It writes the page and a picture, and exits with 0 when the show is ready. If th
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 All parts of a puppet are drawn in one picture, just as it looks when it is put together. A pin is one point in that picture. This is a complete show:
 
 ```json
@@ -87,6 +103,8 @@ All parts of a puppet are drawn in one picture, just as it looks when it is put 
 ```
 
 The full format is in the [guide the AI reads](skills/shadowpin/SKILL.md), and there are six shows to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
