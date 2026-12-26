@@ -76,8 +76,8 @@ $("big").onclick = () => { if (film || !company) return; wake(); if (on) stop();
 canvas.addEventListener("keydown", (e) => { if (film || !company || !["ArrowLeft", "ArrowRight", "ArrowUp", " "].includes(e.key)) return; e.preventDefault(); wake(); if (on) stop(); const d = last && company.dolls.includes(last) ? last : company.dolls[0]; last = d; const f = free.get(d) ?? roam(d); if (e.key === "ArrowLeft") f.x = Math.max(-15, f.x - 1.6); else if (e.key === "ArrowRight") f.x = Math.min(15, f.x + 1.6); else if (f.y < f.home + 0.5) { f.y = f.home + 0.05; f.vy = 34; f.drop = true; effect("boing"); } });
 
 let before = 0;
-function tick(now) {
-  const dt = Math.min(0.05, (now - before) / 1000 || 0); before = now;
+function tick(now) { requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - before) / 1000 || 0); before = now; if (!film && (canvas.clientWidth < 170 || canvas.clientHeight < 230)) return; // no room to draw, such as while it prints
   if (film) film.tick(dt);
   else if (company) {
     const dpr = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight; if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
@@ -90,7 +90,6 @@ function tick(now) {
     theatre.fit(W, H, dpr, [left + (wide ? 24 : 4), top, W - (flat ? 170 : wide ? 24 : 4), low], { heads: wide ? 0.2 : 0.3, foot: flat ? H - 4 : $("controls").offsetTop + (wide ? 74 : 14) });
     theatre.draw(brush, { dolls: company.dolls, talk: on ? talkOf(on) : told > 1 || gift || making ? null : { text: "Grab a puppet and shake it!", at: 0, hint: true }, open, held: held?.now });
   }
-  requestAnimationFrame(tick);
 }
 
 function openRecipe(input, { key = null, shared = false } = {}) {
