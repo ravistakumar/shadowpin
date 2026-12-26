@@ -1,12 +1,12 @@
 # shadowpin
 
-**Ask any AI for a shadow puppet show. Watch it, grab the puppets, then print them and pin them together.**
+**Make a shadow puppet show and send it to a friend. Or ask any AI for new puppets, and print them to pin together.**
 
 **[Open shadowpin](https://ravistakumar.github.io/shadowpin/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into shadowpin, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a shadow theatre opens and a skeleton gets a pizza from a snail. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![Someone presses Make your own, puts a T. rex and a cat in the show, makes the cat go huge and writes what it says. They press Send it, and a friend opens the link, sees a closed curtain and starts the show. Then someone asks an AI for a skeleton who waits for a slow pizza, copies its answer and pastes it back, and the new show plays. They press Print the puppets, and the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>26 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/pizza.json).</sub>
+<sub>53 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chats are mock-ups, and the AI's answer is [one of the examples](examples/pizza.json).</sub>
 
 Your AI is good at jokes and bad at joints. So shadowpin splits the job. The AI writes a short play and draws the puppets from simple shapes. shadowpin puts a hole in the right spot of both parts, with enough card around it. It finds out how far every arm can swing before it hits something, and where the sticks go. Then it performs the play for you.
 
