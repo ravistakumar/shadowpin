@@ -63,5 +63,6 @@ export class Doll {
 export class Company {
   constructor(show, play) { this.show = show; this.play = play; this.dolls = show.puppets.map((p) => new Doll(p)); this.rewind(); }
   rewind() { this.t = 0; this.rest = 0; for (const d of this.dolls) { const p = poseAt(this.play.tracks.get(d.puppet.name), 0); d.place(p); for (let i = 0; i < 60; i++) d.step(1 / 60, p); } }
+  jump(t) { this.t = t; this.rest = 0; for (const d of this.dolls) { const p = poseAt(this.play.tracks.get(d.puppet.name), t); d.place(p); for (let i = 0; i < 30; i++) d.step(1 / 60, p); } }
   step(dt, only = null) { this.rest = Math.min(this.rest + dt, 0.1); while (this.rest >= 1 / 120) { this.rest -= 1 / 120; this.t += 1 / 120; for (const d of this.dolls) if (!only || only(d)) d.step(1 / 120, poseAt(this.play.tracks.get(d.puppet.name), this.t)); } }
 }

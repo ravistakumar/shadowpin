@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="home" content="https://ravistakumar.github.io/shadowpin/">
 <title>shadowpin: shadow puppet shows from any AI</title>
 <meta name="description" content="Ask any AI for a shadow puppet show. Watch it, grab the puppets, then print them with every joint in the right place. Free.">
 <meta property="og:title" content="Grab a shadow and make it dance">
@@ -71,6 +72,31 @@ button:hover { border-color: var(--amber); } button:disabled { opacity: .5; curs
 #shelf [data-mine] { background: #fffdf5; color: #1d1a22; border: 2px solid #0000; -webkit-mask: none; mask: none; outline: 0; } #shelf [data-mine][aria-current=true] { border-color: #ffb347; background: #fffdf5; color: #1d1a22; box-shadow: none; } #shelf [data-mine] span { font-size: 20px; } #shelf [data-mine] small { width: auto; padding: 0; font-size: 13px; }
 @media (max-width: 820px) { #shelf { padding-left: 10px; padding-right: 10px; } }
 @media (max-width: 820px) { .away #toast { bottom: 96px; } }
+
+/* making a show by hand */
+#yours, #done, #send { font: 700 17px/1 var(--slab); background: #061417e0; min-height: 56px; white-space: nowrap; } #done, #send, #yours2 { background: var(--amber); border-color: var(--amber); color: #241004; } #done { display: none; } #yours2 { width: 100%; margin-top: 12px; font: 700 18px/1 var(--slab); min-height: 52px; } #gifted { display: none; }
+.making #done { display: block; } .making #yours, .making #big, .making #send, .making #shelf, .making #title, .making #line, #send:not([hidden]) ~ #big { display: none !important; } .making #yours2 { visibility: hidden; } .making #what { display: block; font-size: 17px; font-weight: 600; color: var(--amber); }
+.guest #panel, .guest #shelf, .guest #what, .guest #big { display: none !important; } .gift #words, .gift #yours { visibility: hidden; } .gift #yours { display: none; } .gift #gifted { display: block; position: fixed; z-index: 2; left: 0; right: 0; top: 26px; text-align: center; font: 700 24px/1.2 var(--slab); text-wrap: balance; padding: 0 20px; pointer-events: none; }
+@media (min-width: 821px) { .guest #words, .guest #controls { left: 0; } .making #controls { bottom: 268px; } #shelf #begin { display: none !important; } }
+#bench { position: fixed; z-index: 3; left: calc(50% + 186px); transform: translateX(-50%); bottom: 14px; width: min(700px, calc(100vw - 404px)); background: #fff8e8; color: #241004; border-radius: 10px; padding: 8px; box-shadow: 0 8px 30px #0008; } #bench button { color: inherit; border: 0; }
+#bench .tabs { display: flex; gap: 4px; } #bench .tabs button { flex: 1; min-width: 0; padding: 4px 2px; min-height: 48px; font-size: 13px; line-height: 1.15; } #bench .tabs span { display: block; font-size: 19px; } #bench .tabs [aria-selected=true] { background: #0d2f33; color: #fff1d2; }
+#bench .tray { height: 166px; margin-top: 6px; display: flex; flex-direction: column; justify-content: center; gap: 6px; } #bench .row { display: flex; gap: 6px; margin: 0; flex: none; overflow-x: auto; scrollbar-width: none; padding: 2px; } #bench .row button { flex: none; } #bench .cast .row, #bench .mood .row { flex-wrap: wrap; justify-content: center; overflow: visible; }
+#bench .pick { width: 74px; min-height: 58px; padding: 3px 2px; background: #f0e2c4; border: 3px solid #0000; border-radius: 9px; font-size: 12px; line-height: 1.1; } #bench .pick span { display: block; font-size: 25px; line-height: 1.15; } #bench .pick small { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #bench .pick[aria-pressed=true] { border-color: #b84a0a; background: #fff; }
+#bench .steps button { width: 44px; min-height: 40px; padding: 0; font-size: 22px; background: #f0e2c4; border: 3px solid #0000; } #bench .steps [aria-pressed=true] { background: #fff; border-color: #b84a0a; } #bench .steps .more { background: #0d2f33; color: #fff1d2; } #bench .say button { width: 48px; min-height: 48px; padding: 0; font-size: 26px; background: #f0e2c4; } #bench .say .bin { font-size: 20px; }
+#bench input { flex: 1; min-width: 0; font: 600 17px/1.2 inherit; font-family: inherit; color: #241004; background: #fff; height: 48px; border: 2px solid #cdb98f; border-radius: 6px; padding: 0 12px; } #bench input:focus { outline: 0; border-color: #b84a0a; } #bench .mood .pick { background: var(--light); width: 96px; }
+@media (max-width: 820px) { #yours, #done, #send, #go { font-size: 16px !important; padding: 10px 13px !important; min-height: 54px; } #big { display: none; } #yours2 { display: none; } #bench { position: absolute; left: 0; right: 0; transform: none; width: auto; bottom: auto; top: calc(var(--tall) - 236px); border-radius: 12px 12px 0 0; } .making #controls { top: calc(var(--tall) - 300px); } #bench .names { flex-direction: column; } #bench .names input { flex: none; }
+  #bench .cast .row { gap: 4px; } #bench .cast .pick { width: calc(20% - 4px); min-height: 50px; } #bench .cast .pick span { font-size: 22px; } #bench .mood .pick { width: calc(33% - 6px); } .making #words { top: 10px; } #shelf #begin { order: 9; } }
+@media (max-width: 350px) { #yours, #done, #send, #go { font-size: 14px !important; padding: 9px !important; } #bench .pick small { font-size: 11px; } }
+@media print { #bench { display: none !important; } }
+.onstage #go, .onstage #go:hover { background: #061417e0; border-color: #3d6d6e; color: var(--ink); } #gifted span { display: block; font-size: 17px; color: var(--amber); margin-bottom: 6px; } #gifted b { font-size: 28px; }
+#bench .steps .more { position: sticky; right: 0; box-shadow: -8px 0 8px #fff8e8; } @media (max-width: 820px) { #shelf #begin { background: #1d4448 !important; color: var(--ink) !important; } }
+@media (max-width: 350px) { #bench { top: calc(var(--tall) - 212px); } .making #controls { top: calc(var(--tall) - 268px); } #bench .tray { height: 148px; gap: 3px; } #bench .tabs button { min-height: 42px; } #bench .tabs span { font-size: 16px; } #bench .say button, #bench input { min-height: 44px; height: 44px; } #bench .cast .pick, #bench .pick { min-height: 46px; } #bench .steps button { min-height: 36px; } .making #words { top: 4px; } }
+.gift #gifted { top: 18px; padding: 0 12px; } @media (max-width: 350px) { .gift #gifted { top: 10px; } .gift #gifted span { font-size: 14px; } .gift #gifted b { font-size: 21px; } } @media (min-width: 821px) { .gift #gifted { top: 8px; } .gift #gifted span { font-size: 14px; margin-bottom: 2px; } .gift #gifted b { font-size: 22px; } }
+.making #go, .making #go:hover { background: #061417e0; border-color: #3d6d6e; color: var(--ink); } #shelf #begin small { display: none; } #shelf #begin span { font-size: 26px; }
+/* a friend sees the title on the closed curtain */
+.gift #gifted { top: 34svh; transform: translateY(-50%); text-shadow: 0 2px 12px #001b1c, 0 0 3px #001b1c; padding: 0 34px; } .gift #gifted b { font-size: clamp(30px, 5vw, 64px) !important; line-height: 1.08; text-wrap: balance; } .gift #gifted span { font-size: clamp(16px, 1.7vw, 24px) !important; margin-bottom: 10px !important; }
+@media (min-width: 821px) { .making #panel { opacity: .45; transition: opacity .2s; } .making #panel:hover, .making #panel:focus-within { opacity: 1; } #bench .lines .pics { gap: 4px; } #bench .lines .pics .pick { flex: 1 1 0; width: auto; min-width: 0; } #bench .lines .pics small { font-size: 11px; } }
+@media (min-width: 821px) { #bench .lines .pics small { white-space: normal; font-size: 11px; line-height: 1; } } @media (max-width: 820px) { #shelf #begin { width: 46px; min-width: 0; padding: 0; } }
 #paper { display: none; }
 @page { margin: 0; }
 @media print {
@@ -91,17 +117,20 @@ button:hover { border-color: var(--amber); } button:disabled { opacity: .5; curs
 </head>
 <body>
 <canvas id="stage" role="img" tabindex="0" aria-label="A shadow theatre"></canvas>
-<div id="words"><p id="what">Ask any AI for a shadow show, then print it.</p><h2 id="title"></h2><p id="line"></p></div>
+<div id="words"><p id="what">Make a shadow puppet show and send it.</p><h2 id="title"></h2><p id="line"></p></div>
 <p id="said" class="unseen" aria-live="polite"></p>
-<div id="controls"><button id="go">Play the show</button><button id="big" aria-pressed="false">Make it huge</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<div id="controls"><button id="go">Play the show</button><button id="yours">Make your own</button><button id="done">Done</button><button id="send" hidden>Send it</button><button id="big" aria-pressed="false">Make it huge</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<p id="gifted"><span>Someone made this show for you</span><b></b></p>
+<div id="bench" role="group" aria-label="Make your own show" hidden></div>
 <nav id="shelf" aria-label="Example plays"></nav>
 <aside id="panel">
   <header>
     <h1>shadowpin</h1>
-    <p>Ask any AI for a shadow puppet show. Watch it here, then print the puppets and pin them together.</p>
+    <p>Pick puppets, write what they say, and send the show to a friend. Or ask any AI for a brand new one. You can print the puppets too.</p>
+    <button id="yours2">Make your own show</button>
   </header>
   <section>
-    <h2>1. What is the show about?</h2>
+    <h2>1. Ask an AI for new puppets</h2>
     <div class="switch" role="radiogroup" aria-label="Start new or change this show">
       <label><input type="radio" name="mode" value="new" checked><span>A new show</span></label>
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
@@ -147,7 +176,7 @@ function newest(text, fields, least = 3) {
   for (let i = 0; i < text.length; i++) {
     const c = text[i], first = c === "{" ? at(FIRST, text, i)?.[1] : null;
     // Words in quotes end at their quote, at the end of the line, or where another recipe starts: then the answer broke off inside them.
-    if (end && !(c === "\n" || (first && known.has(first)))) { if (c === "\\") i++; else if (end.includes(c) && (c !== "\u201c" || /^\s*[,:}\]]/.test(text.slice(i + 1, i + 40)))) { key(text.slice(from, i), i + 1); end = ""; before = c; } continue; }
+    if (end && !(c === "\n" || (first && known.has(first) && /^\{\s*["\u201c\u201d]/.test(text.slice(i, i + 40))))) { if (c === "\\") i++; else if (end.includes(c) && (c !== "\u201c" || /^\s*[,:}\]]/.test(text.slice(i + 1, i + 40)))) { key(text.slice(from, i), i + 1); end = ""; before = c; } continue; }
     end = "";
     if (c === "{") { pile.push({ start: i, first, keys: new Set() }); if (first) real++; }
     else if (!pile.length) continue;
@@ -228,6 +257,7 @@ const CROWD = ["laugh", "gasp", "aww", "clap"];
 const STAGE = [36, 24]; // the opening of the theatre, in cm
 const LAMP = 70; // from the sheet to the lamp, in cm
 const GIANT = 2.6; // how much bigger a shadow gets near the lamp
+const giant = (p) => Math.max(1.4, Math.min(GIANT, (STAGE[1] * 0.98) / p.height)); // a tall one stops before its head leaves the window
 const LONGEST = 21; // seconds, with the opening and the applause
 const TIME = { talk: 0, wait: 0.8, enter: 1.3, leave: 1.2, fly: 1.2, tumble: 0.95, jump: 0.75, shake: 1.1, nod: 0.9, wave: 1.2, dance: 2, bow: 1.2, fall: 0.8, pop: 0.7, duck: 0.6, turn: 0.6, loom: 1.4, shrink: 1.7 }, GOES = ["enter", "walk", "sneak", "run", "fly", "tumble", "jump", "pop"];
 const LIES = new Set(["talk", "wait", "nod", "wave", "shake"]); // these can be done lying down
@@ -241,7 +271,7 @@ function stagePlay(recipe, show) {
   const first = new Map(); for (const s of recipe.play) if (!first.has(s.who)) first.set(s.who, s);
   for (const [n, tr] of tracks) {
     const p = tr.puppet, s = first.get(n), side = p.x < 0 ? -1 : 1, st = home(p);
-    if (s) { if (s.do === "enter") st.x = out(p, side); else if (s.do === "fly") { st.x = out(p, side); st.y = Math.max(8, p.up); } else if (s.do === "tumble") { st.x = out(p, side); st.y = 14; } else if (s.do === "pop") st.y = -p.height - 3; else if (s.do === "loom") st.big = 6; }
+    if (s) { if (s.do === "enter") st.x = out(p, side); else if (s.do === "fly") { st.x = out(p, side); st.y = Math.max(8, p.up); } else if (s.do === "tumble") { st.x = out(p, side); st.y = 14; } else if (s.do === "pop") st.y = -p.height - 3; else if (s.do === "loom" && !s.to) st.big = 6; } // with a place to go, it stands there small and grows
     tr.start = { ...st }; tr.now = st;
   }
   const plan = (pace) => {
@@ -253,7 +283,7 @@ function stagePlay(recipe, show) {
       if (act === "enter" || act === "walk" || act === "sneak" || act === "run" || act === "pop") if (!(s.to?.length > 1)) to.y = p.up;
       let took = TIME[act] ?? 1; const far = Math.abs(to.x - from.x); if (act === "walk") took = Math.max(0.7, Math.min(2.2, far * 0.13)); if (act === "sneak") took = Math.max(1, Math.min(2.6, far * 0.2)); if (act === "run") took = Math.max(0.5, Math.min(1.2, far * 0.06));
       if (act === "leave") to.x = out(p, s.to ? Math.sign(s.to[0]) || 1 : from.x < 0 ? -1 : 1);
-      if (act === "duck") to.y = -p.height - 3; if (act === "turn") to.flip = -from.flip; if (act === "loom") to.big = GIANT; if (act === "shrink") to.big = 1;
+      if (act === "duck") to.y = -p.height - 3; if (act === "turn") to.flip = -from.flip; if (act === "loom") to.big = giant(p); if (act === "shrink") to.big = 1;
       if (act === "fall") { // tall ones fall on their nose, wide ones roll onto their back with their legs in the air
         const back = p.width > p.height * 1.15; to.tilt = (from.x > 0 ? 1 : -1) * (back ? 180 : -86); to.y = back ? p.height * 0.97 : Math.min(p.width * 0.3, 2.5); } else if (from.tilt && !LIES.has(act)) { to.tilt = 0; if (!s.to || s.to.length < 2) to.y = act === "duck" ? to.y : p.up; }
       took *= pace; const wait = s.says ? (["enter", "pop", "fly", "tumble", "walk", "run", "sneak"].includes(act) ? took * 0.6 : act === "fall" ? took : 0) : 0, talk = speaking(s.says) * pace, end = t0 + Math.max(took, wait + talk) + (s.says ? 0.22 : 0.08) * pace;
@@ -298,11 +328,11 @@ const RATE = 6.6; // nonsense syllables a second
 function syllable(k, s) { const n = Math.max(1, Math.round((k.t1 - k.t0) * RATE)), q = (s / (k.t1 - k.t0)) * n, i = Math.floor(q); return Math.sin(Math.PI * Math.min(1, (q - i) * 1.15)) * (0.55 + 0.45 * Math.abs(Math.sin(i * 2.7 + k.text.length))); }
 // What the person holding the stick does, for the script to read aloud.
 function direction(beat, show) {
-  const p = show.puppets.find((q) => q.name === beat.who), n = p.name, to = beat.to?.[0] ?? p.x, side = to < -5 ? "to the left" : to > 5 ? "to the right" : "to the middle", cm = Math.round(away(GIANT)), near = beat.to && show.puppets.find((q) => q !== p && beat.to[0] + p.box[2] > q.x + q.box[0] && beat.to[0] + p.box[0] < q.x + q.box[2] && beat.to[1] < q.height), arm = p.sticks.find((s) => s.part.moves === "stick")?.part.name;
+  const p = show.puppets.find((q) => q.name === beat.who), n = p.name, to = beat.to?.[0] ?? p.x, side = to < -5 ? "to the left" : to > 5 ? "to the right" : "to the middle", cm = Math.round(away(giant(p))), near = beat.to && show.puppets.find((q) => q !== p && beat.to[0] + p.box[2] > q.x + q.box[0] && beat.to[0] + p.box[0] < q.x + q.box[2] && beat.to[1] < q.height), arm = p.sticks.find((s) => s.part.moves === "stick")?.part.name;
   return { talk: p.sticks.some((s) => s.part.moves === "talk") ? `Move the ${p.sticks.find((s) => s.part.moves === "talk").part.name} of the ${n} up and down while you talk.` : `Wiggle the ${n} a little while you talk.`, wait: `Everybody holds still. Count to one.`, enter: `The ${n} comes in from the ${p.x < 0 ? "left" : "right"}, hopping along.`, leave: `The ${n} goes off.`, walk: `The ${n} walks ${side}.`, sneak: `The ${n} sneaks ${side}, on tiptoe.`, run: `The ${n} runs ${side}.`, fly: near ? `The ${n} flies right up to the ${near.name}.` : `The ${n} flies ${side}${beat.to?.[1] > 8 ? ", high up" : ""}.`, tumble: `Spin the ${n} through the air. Turn its stick between your fingers.`, jump: `The ${n} jumps.`, shake: `The ${n} shakes. Tremble your hand.`, nod: `The ${n} rocks to and fro.`, wave: arm ? `Move the ${arm} of the ${n} up and down.` : `Rock the ${n} from side to side.`, dance: `The ${n} dances. Swing it from side to side.`, bow: `The ${n} takes a bow.`, fall: `Tip the ${n} over. Somebody claps their hands for the crash.`, pop: `Push the ${n} up from below.`, duck: `Pull the ${n} down, out of sight.`, turn: `Turn the stick of the ${n} half around, so that it looks the other way.`, loom: `Hold the ${n} about ${cm} cm behind the sheet, close to the lamp. Its shadow turns huge.`, shrink: `Bring the ${n} slowly back to the sheet. The shadow gets small and sharp.` }[beat.act];
 }
 
-return { DEEDS, SOUNDS, CROWD, STAGE, LAMP, GIANT, LONGEST, away, speaking, stagePlay, poseAt, RATE, direction };
+return { DEEDS, SOUNDS, CROWD, STAGE, LAMP, GIANT, giant, LONGEST, away, speaking, stagePlay, poseAt, RATE, direction };
 })();
 // src/core/recipe.js
 const m1 = await (async () => {
@@ -325,7 +355,7 @@ function readJson(input) {
   for (const t of tries) for (const fix of [(x) => x, (x) => x.replace(/,(\s*[}\]])/g, "$1"), (x) => x.replace(/[\u201c\u201d]/g, '"').replace(/,(\s*[}\]])/g, "$1")]) {
     try { const v = JSON.parse(fix(t.trim())); if (v && typeof v === "object") return v; } catch { /* try the next one */ }
   }
-  throw new RecipeError([cut || /\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no play in this text. Copy your AI's whole answer, with the part between { and }."]);
+  throw new RecipeError([cut || /\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no play in this text. If your AI asked you something, answer it there first. Then copy its whole answer, with the part between { and }."]);
 }
 const strip = (s) => s.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ");
 const text = (v, max) => (typeof v === "string" || typeof v === "number" ? strip(String(v)).replace(/\s+/g, " ").trim().slice(0, max).trim() : "");
@@ -377,7 +407,7 @@ function parseRecipe(input) {
     recipe.scenery.push({ name, height: num(o.height, `${w}: "height"`, 1, 22, 8), x: num(o.x, `${w}: "x"`, -17, 17, 0), up: num(o.up, `${w}: "up"`, 0, 21, 0), shapes: shapes(o.shapes, `${w}: "shapes"`, MOST.shapes), holes: shapes(o.holes, `${w}: "holes"`, MOST.holes, true) });
   }
   for (const [i, v] of list(raw.play, "play", MOST.beats, 1, '"play": [{ "who": "cat", "says": "Hello?", "do": "enter" }].').entries()) {
-    const o = obj(v) ?? {}, w = `Step ${i + 1} of the play`, who = text(o.who, 20), p = recipe.puppets.find((q) => q.name.toLowerCase() === who.toLowerCase()), says = text(o.says, 70), to = typeof o.to === "number" ? [o.to, null] : o.to;
+    const o = obj(v) ?? {}, w = `Step ${i + 1} of the play`, who = text(o.who, 20), p = recipe.puppets.find((q) => q.name.toLowerCase() === who.toLowerCase()), says = text(o.says, 70), to = typeof o.to === "number" ? [o.to, null] : Array.isArray(o.to) && o.to.length === 1 ? [o.to[0], null] : o.to;
     if (typeof o.says === "string" && o.says.trim().length > 70) wrong(`${w} is too long to say in one go. Keep "says" under 60 characters, or make two steps.`);
     if (!p) wrong(`${w}: "who" should be the name of a puppet: ${recipe.puppets.map((q) => q.name).join(", ")}.`);
     const step = { who: p?.name ?? who, says, do: pick(o.do, `${w}: "do"`, DEEDS, says ? "talk" : "wait") };
@@ -767,6 +797,7 @@ class Doll {
 class Company {
   constructor(show, play) { this.show = show; this.play = play; this.dolls = show.puppets.map((p) => new Doll(p)); this.rewind(); }
   rewind() { this.t = 0; this.rest = 0; for (const d of this.dolls) { const p = poseAt(this.play.tracks.get(d.puppet.name), 0); d.place(p); for (let i = 0; i < 60; i++) d.step(1 / 60, p); } }
+  jump(t) { this.t = t; this.rest = 0; for (const d of this.dolls) { const p = poseAt(this.play.tracks.get(d.puppet.name), t); d.place(p); for (let i = 0; i < 30; i++) d.step(1 / 60, p); } }
   step(dt, only = null) { this.rest = Math.min(this.rest + dt, 0.1); while (this.rest >= 1 / 120) { this.rest -= 1 / 120; this.t += 1 / 120; for (const d of this.dolls) if (!only || only(d)) d.step(1 / 120, poseAt(this.play.tracks.get(d.puppet.name), this.t)); } }
 }
 
@@ -1216,12 +1247,14 @@ const m15 = await (async () => {
 const $ = (id) => document.getElementById(id);
 const bare = (t) => String(t).replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, "");
 const flat = (t) => String(t).replace(/\s+/g, " ").trim();
+let place = ""; // where a friend finds this page
 function shelfOf(app) {
+  const home = document.querySelector("meta[name=home]")?.content; place = home ? `Open ${home}` : `Open ${app}.html in a browser (ask me for the file if you don't have it)`;
   let told = null; const name = `${app}:mine`, get = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* the visitor's browser keeps nothing */ } };
   const list = () => { const l = get(name, []); return Array.isArray(l) ? l.filter((r) => r && typeof r === "object") : []; };
   return {
     list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
-    clear() { for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
+    clear() { told = null; for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
     get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
     // How the last request starts, how long it is and how the example in it ends, so that it is never mistaken for the answer, even after a refresh.
     set sent(t) { const b = bare(t), all = flat(t), start = all.slice(0, 60); told = { start, size: all.length - all.lastIndexOf(start), end: b.slice(0, b.lastIndexOf("}") + 1).slice(-80) }; set(`${app}:sent`, told); },
@@ -1244,8 +1277,9 @@ function copyNow(text) {
   if (ok) return Promise.resolve(true); return navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
 }
 
-function chatTrip({ shelf, request, answer, say }) {
-  let later, fix = null; const canPaste = !!navigator.clipboard?.readText, bar = $("welcome");
+// still: the page says itself that it prints the old one.
+function chatTrip({ shelf, request, answer, say, still = false }) {
+  let later, fix = null, bad = ""; const canPaste = !!navigator.clipboard?.readText, bar = $("welcome");
   const ask = document.querySelector(".ask"), usually = ask.textContent;
   const wait = (on) => { shelf.away = on; if (!on) { ask.textContent = usually; ask.classList.remove("told"); } document.body.classList.toggle("away", on); bar.hidden = !on; $("paste").hidden = !canPaste; };
   // While the bar is up on a phone, messages go inside it, so that nothing covers the page.
@@ -1259,7 +1293,7 @@ function chatTrip({ shelf, request, answer, say }) {
     const was = request(); fix = text === was ? null : { text, was };
     const ok = await copyNow(text); if (!ok) { say("Your browser didn't allow copying."); return; }
     wait(true); shelf.sent = text; ask.textContent = "Copied! Paste it into the chat and send it."; ask.classList.add("told");
-    if (!$("trouble").hidden) { $("trouble").hidden = true; ask.scrollIntoView({ block: "center" }); }
+    if (!$("trouble").hidden) { bad = $("answer").value; $("trouble").hidden = true; ask.scrollIntoView({ block: "center" }); }
   };
   document.querySelectorAll("[data-chat]").forEach((a) => a.addEventListener("click", () => leave(wanted())));
   $("copy").onclick = () => leave(wanted());
@@ -1272,10 +1306,18 @@ function chatTrip({ shelf, request, answer, say }) {
     if (own(text)) return;
     answer(text);
   };
+  // After "Forget" nothing of the visitor's stays on the screen either.
+  const theirs = ["^=mine", "=blank", "=snow", "=hand", "=dice", "=draft"].map((k) => `:not([data-key${k}])`).join("");
+  const clean = (changed = false) => { const box = $("answer").value.trim(); $("answer").value = ""; bad = ""; const shelf = $("shelf"), on = shelf?.querySelector(`[aria-current=true]${theirs}`); if (on && !changed && !box && $("trouble").hidden) return; const next = on ?? shelf?.querySelector(`[data-key]${theirs}`); (next?.querySelector("button") ?? next)?.click(); };
+  // The examples can't be opened while a video is being made, so nothing is forgotten halfway.
+  $("forget").addEventListener("click", (e) => { if (!$("film") || /^Save/.test($("film").textContent.trim())) return; e.stopImmediatePropagation(); say("Stop the video first. Then press Forget again."); }, true);
+  // When the new answer has a mistake, the sheet that would be printed is still the old one.
+  // An empty list of mistakes means the page has opened something that works since.
+  for (const b of still ? [] : ["print", "printit", "now", "pdf", "save"].map($)) if (b?.tagName === "BUTTON") b.addEventListener("click", (e) => { const a = $("answer").value; if (!a.trim() || ($("trouble").hidden && (a !== bad || !$("trouble").querySelector("li")))) return; e.stopImmediatePropagation(); say($("trouble").hidden ? "Your new answer isn't fixed yet. Paste the fixed one first." : "Your new answer needs a fix first. See step 2."); }, true);
   $("later").onclick = () => wait(false);
   if (shelf.away) wait(true);
   // When an answer lands, the scene speaks for itself: no message covers it.
-  return { home: (landed) => { wait(false); if (landed) fix = null; if (landed) { document.body.classList.add("landed"); setTimeout(() => document.body.classList.remove("landed"), 5000); } }, leave, own };
+  return { home: (landed) => { wait(false); if (landed) fix = null; if (landed) { document.body.classList.add("landed"); setTimeout(() => document.body.classList.remove("landed"), 5000); } }, leave, own, clean };
 }
 
 // True where a tap can open the phone's own share menu.
@@ -1285,7 +1327,8 @@ for (const b of [$("share")]) if (b && phone() && /^Copy (a|the) link$/.test(b.t
 // The phone's own share menu where there is one, and a copied link everywhere else.
 async function send({ title, url, text, copied, say }) {
   if (url && phone()) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  say((await copyNow(url || text)) ? copied : "Your browser didn't allow copying.");
+  // Without a link, say what this is and where it goes. The page finds its recipe in the middle of any text.
+  say((await copyNow(url || `${title.replace(/[{}]/g, "")}\n${place}, then paste this whole message into step 2.\n\n${text}`)) ? copied : "Your browser didn't allow copying.");
 }
 
 return { shelfOf, copyNow, chatTrip, send };
@@ -1300,6 +1343,109 @@ const EXAMPLES = {"monster": {"name":"The Monster in the Castle","line":"It is e
 "yoga": {"name":"Yoga for Beginners","line":"Lesson one. Please bring a soft floor.","light":"#ffb65c","music":"silly","puppets":[{"name":"flamingo","height":19,"x":-9,"voice":"high","parts":[{"name":"body","shapes":[{"shape":"blob","points":[[-3.4,9.4],[-2,11.6],[1,11.4],[2.6,10],[2,8.4],[-0.6,7.8]]},{"shape":"polygon","points":[[-2.4,10.8],[-5.6,9],[-2.6,8.4]]},{"shape":"line","points":[[0.2,9],[0.2,4.8],[0.2,0.6]],"thick":0.95},{"shape":"oval","size":[1.4,1.2],"at":[0.2,4.8]},{"shape":"blob","points":[[-0.7,0],[-0.4,0.9],[0.5,0.9],[2.2,0]]}],"holes":[{"shape":"line","points":[[-2.4,10.3],[-1.6,10.5],[-0.8,10.4]],"thick":0.55}]},{"name":"other leg","pin":{"to":"body","at":[-1.2,8.8],"swing":[-60,30]},"moves":"stick","shapes":[{"shape":"line","points":[[-1.2,8.8],[-2.6,5.6]],"thick":0.7},{"shape":"oval","size":[1.2,1.2],"at":[-2.6,5.6]},{"shape":"line","points":[[-2.6,5.6],[1.4,5.9]],"thick":0.65},{"shape":"line","points":[[1.4,5.9],[2.6,6.6]],"thick":0.6}]},{"name":"neck","pin":{"to":"body","at":[1.6,10],"swing":[-25,30]},"moves":"tight","shapes":[{"shape":"line","points":[[1.6,10],[3.6,11.4],[3.2,14],[2,15.8],[2.6,17.8],[4,18]],"thick":1.05},{"shape":"oval","size":[2.6,2.2],"at":[3.7,17.9]},{"shape":"blob","points":[[4.4,18.6],[6.2,17.8],[6.2,16],[5.3,15.6],[5,17]]}],"holes":[{"shape":"oval","size":[0.65,0.65],"at":[3.7,18.1]}]}]},{"name":"hippo","height":10.5,"x":4.8,"voice":"growly","parts":[{"name":"body","shapes":[{"shape":"oval","size":[11,7.6],"at":[1.4,5.4]},{"shape":"box","size":[2.3,3.2],"at":[-1.6,1.6]},{"shape":"box","size":[2.3,3.2],"at":[4.6,1.6]},{"shape":"blob","points":[[6.2,6.6],[7.4,7.4],[7.9,6.6],[7.2,5.6]]}],"holes":[{"shape":"heart","size":[2,1.9],"at":[2.4,5.6]}]},{"name":"head","pin":{"to":"body","at":[-2.8,7],"swing":[-18,16]},"moves":"tight","shapes":[{"shape":"blob","points":[[-2,9.6],[-4,10],[-6.4,8.6],[-8.8,8],[-9,6],[-6,5.6],[-3.4,4.6],[-1.6,6]]},{"shape":"oval","size":[1.4,1.7],"at":[-3.4,10.1]},{"shape":"oval","size":[1.7,1.2],"at":[-7.8,8.3]}],"holes":[{"shape":"oval","size":[1.3,1.3],"at":[-4.6,8.3],"look":[-0.7,0.5]},{"shape":"oval","size":[0.5,0.5],"at":[-7.9,7.6]}]},{"name":"jaw","pin":{"to":"head","at":[-3.8,5.9],"swing":[-26,0]},"moves":"talk","shapes":[{"shape":"blob","points":[[-3.2,6.4],[-6,5.6],[-8.6,5.6],[-8.6,4],[-6,3.6],[-3.2,4.6]]},{"shape":"box","size":[0.8,1.2],"at":[-7.6,5.9]}]},{"name":"front leg","pin":{"to":"body","at":[-2.8,3.4],"swing":[-50,40]},"moves":"stick","shapes":[{"shape":"line","points":[[-2.8,3.4],[-3.3,1.2]],"thick":2.1},{"shape":"box","size":[2.6,1],"at":[-3.4,0.5]}]},{"name":"back leg","pin":{"to":"body","at":[5.8,3.4],"swing":[-40,50]},"moves":"loose","shapes":[{"shape":"line","points":[[5.8,3.4],[6.3,1.2]],"thick":2.1},{"shape":"box","size":[2.6,1],"at":[6.4,0.5]}]}]}],"scenery":[{"name":"palm","height":19,"x":-16,"shapes":[{"shape":"line","points":[[0,0],[0.8,6],[0.2,12],[1.4,16]],"thick":1.1},{"shape":"blob","points":[[1.4,16],[4,17.4],[6.6,15],[4,16]]},{"shape":"blob","points":[[1.4,16],[2.6,19],[5.4,19.4],[3,17.6]]},{"shape":"blob","points":[[1.4,16],[-1,18.8],[-3.6,17.8],[-1,17]]},{"shape":"blob","points":[[1.4,16],[-1.6,16],[-3.4,13],[-0.6,14.6]]},{"shape":"half","size":[4,1.2],"at":[0.2,0.3]}]},{"name":"plant","height":6,"x":16,"shapes":[{"shape":"polygon","points":[[-1.3,2.4],[1.3,2.4],[0.9,0],[-0.9,0]]},{"shape":"drop","size":[1.5,4.4],"at":[0,4.4]},{"shape":"drop","size":[1.3,3.8],"at":[-1.3,3.8],"turn":-32},{"shape":"drop","size":[1.3,3.8],"at":[1.3,3.8],"turn":32}]},{"name":"sun","height":5.5,"x":9,"up":17,"shapes":[{"shape":"oval","size":[4,4],"at":[0,0]},{"shape":"triangle","size":[1.2,1.3],"at":[0,2.4]},{"shape":"triangle","size":[1.2,1.3],"at":[0,-2.4],"turn":180},{"shape":"triangle","size":[1.2,1.3],"at":[2.4,0],"turn":90},{"shape":"triangle","size":[1.2,1.3],"at":[-2.4,0],"turn":-90},{"shape":"triangle","size":[1.2,1.3],"at":[1.7,1.7],"turn":45},{"shape":"triangle","size":[1.2,1.3],"at":[-1.7,1.7],"turn":-45},{"shape":"triangle","size":[1.2,1.3],"at":[1.7,-1.7],"turn":135},{"shape":"triangle","size":[1.2,1.3],"at":[-1.7,-1.7],"turn":-135}],"holes":[{"shape":"oval","size":[2.8,2.8],"at":[0,0],"color":"#ff8a3c"}]}],"play":[{"who":"flamingo","do":"wave","says":"Now stand on one leg."},{"who":"hippo","do":"nod","says":"Easy! Like this?"},{"who":"hippo","do":"fall","sound":"crash","crowd":"gasp"},{"who":"flamingo","do":"jump","with":true,"sound":"honk"},{"who":"hippo","says":"I found the floor.","crowd":"laugh"},{"who":"flamingo","do":"bow","says":"Very good. That was lesson two.","crowd":"laugh"}]}};
 return { EXAMPLES };
 })();
+// src/core/make.js
+const m18 = await (async () => {
+// Making a show by hand: who is in it, what they say and what they do. Every function gives a new recipe and leaves the old one alone.
+const { build } = m6;
+const { STAGE, giant } = m4;
+const { MOST, parseRecipe } = m1;
+
+const ACTS = {
+  talk: { icon: "💬", name: "Just talk" }, jump: { icon: "🦘", name: "Jump", sound: "boing" }, dance: { icon: "🕺", name: "Dance", crowd: "clap" }, shake: { icon: "🥶", name: "Shiver", sound: "rattle" }, fall: { icon: "🤕", name: "Fall over", sound: "crash", crowd: "laugh" }, loom: { icon: "🌋", name: "Go huge", sound: "thunder", crowd: "gasp" },
+  shrink: { icon: "🐜", name: "Go small", sound: "squeak" }, wave: { icon: "👋", name: "Wave" }, bow: { icon: "🙇", name: "Bow", crowd: "clap" }, nod: { icon: "🙂", name: "Nod" }, turn: { icon: "🔄", name: "Turn round" }, enter: { icon: "🚪", name: "Come in" },
+};
+const MOODS = [
+  { icon: "🎪", name: "Jolly", music: "jolly", light: "#ffd46a" }, { icon: "👻", name: "Spooky", music: "spooky", light: "#9fd08a" }, { icon: "🕵️", name: "Sneaky", music: "sneaky", light: "#ffc04d" },
+  { icon: "👑", name: "Grand", music: "grand", light: "#ff9a5c" }, { icon: "🌙", name: "Dreamy", music: "dreamy", light: "#a9c4ff" }, { icon: "🤪", name: "Silly", music: "silly", light: "#ff9ec4" },
+];
+const same = (a, b) => a.toLowerCase() === b.toLowerCase(), copy = (r) => structuredClone(r);
+// Every puppet of every show, once.
+const starsOf = (shows) => shows.flatMap((r) => r.puppets).filter((p, i, all) => all.findIndex((q) => same(q.name, p.name)) === i);
+const inShow = (r, name) => r.puppets.some((p) => same(p.name, name));
+
+// A new show starts with two puppets and two lines that ask for a third.
+function fresh(recipe) {
+  const r = copy(recipe); r.puppets = r.puppets.slice(0, 2); const [a, b = a] = r.puppets.map((p) => p.name); r.name = titled(r); r.line = ""; r.play = [{ who: a, do: "enter", says: "Knock knock!" }, { who: b, do: "talk", says: "Who's there?" }]; return r;
+}
+// A new puppet stands where it covers the others least, and gets something to say.
+const LATE = "Hello! Am I late?"; // what a new puppet says until you write something
+function join(recipe, puppet, says = LATE) {
+  if (inShow(recipe, puppet.name) || recipe.puppets.length >= MOST.puppets || recipe.play.length >= MOST.beats) return null;
+  const r = copy(recipe), p = copy(puppet); r.puppets.push(p); r.play.push({ who: p.name, do: "enter", says }); const show = build(parseRecipe(r)).puppets, me = show.at(-1), rest = show.slice(0, -1), half = STAGE[0] / 2; let best = null;
+  for (let x = -15; x <= 15; x++) {
+    const a = x + me.box[0], b = x + me.box[2]; let bad = Math.max(0, -half - a) + Math.max(0, b - half); for (const q of rest) bad += Math.max(0, Math.min(b, q.x + q.box[2]) - Math.max(a, q.x + q.box[0]));
+    bad += Math.abs(x - p.x) * 0.02; if (!best || bad < best.bad) best = { x, bad };
+  }
+  p.x = best.x; return r;
+}
+function leave(recipe, name) {
+  if (recipe.puppets.length < 2) return null; const r = copy(recipe); r.puppets = r.puppets.filter((p) => !same(p.name, name)); r.play = r.play.filter((s) => !same(s.who, name));
+  if (r.play.length) delete r.play[0].with; if (!r.play.some((s) => s.says)) r.play.push({ who: r.puppets[0].name, do: "talk", says: "Where did everybody go?" }); return r;
+}
+// What one step looks like after a change. A new move or a new puppet forgets where the old one was going.
+function edit(recipe, i, { who, says, act }) {
+  const r = copy(recipe), s = r.play[i]; if (!s) return null;
+  if (says !== undefined) { const t = says.replace(/\s+/g, " ").trim(); if (t) s.says = t; else delete s.says; }
+  if (who !== undefined && who !== s.who) { s.who = who; delete s.to; }
+  if (act !== undefined) { const { sound, crowd } = ACTS[act]; s.do = act; for (const k of ["to", "sound", "crowd", "with"]) delete s[k]; if (sound) s.sound = sound; if (crowd) s.crowd = crowd;
+    if (act === "loom") { const rest = r.puppets.filter((p) => p.name !== s.who); if (rest.length) { const me = build(parseRecipe(r)).puppets.find((p) => p.name === s.who), room = Math.max(4, Math.min(12, STAGE[0] / 2 + 2 - (me.width * giant(me)) / 2)); s.to = [Math.round(rest.reduce((t, p) => t + p.x, 0) > 0 ? -room : room)]; } } } // a giant keeps away from the others
+  return r;
+}
+// The next line goes to somebody else, because two puppets who talk in turn are already a play.
+function addLine(recipe, after) {
+  if (recipe.play.length >= MOST.beats) return null; const r = copy(recipe), names = r.puppets.map((p) => p.name), at = names.findIndex((n) => same(n, r.play[after]?.who ?? "")); r.play.splice(after + 1, 0, { who: names[(at + 1) % names.length], do: "talk", says: "..." }); if (r.play[after + 2]) delete r.play[after + 2].with; return r;
+}
+function dropLine(recipe, i) { if (recipe.play.filter((s, j) => s.says && j !== i).length < 1) return null; const r = copy(recipe); r.play.splice(i, 1); if (r.play[i]) delete r.play[i].with; return r; }
+const titled = (r) => { const n = r.puppets.map((p) => p.name.replace(/^the /i, "")), big = (s) => s[0].toUpperCase() + s.slice(1); return (n.length === 1 ? `The ${big(n[0])} Show` : `The ${n.slice(0, -1).map(big).join(", the ")} and the ${big(n.at(-1))}`).slice(0, 44); };
+
+return { ACTS, MOODS, starsOf, inShow, fresh, LATE, join, leave, edit, addLine, dropLine, titled };
+})();
+// src/web/bench.js
+const m17 = await (async () => {
+// "Make your own show": who is in it, what they say and do, the mood and the title. Every change is checked, and the line you touch is played at once.
+const { fresh, LATE, ACTS, MOODS, inShow, join, leave, edit, addLine, dropLine, titled } = m18;
+const HINT = { cast: "Tap who is in your show.", lines: "Write what they say.", mood: "Pick the mood.", title: "Give your show a name." }, TABS = { cast: ["🎭", "Cast"], lines: ["💬", "Lines"], mood: ["🎨", "Mood"], title: ["✏️", "Title"] };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, press = (b, label, on) => { b.setAttribute("aria-label", label); b.title = label; b.setAttribute("aria-pressed", String(on)); return b; };
+
+// "show" checks a recipe, puts it on stage and gives false when it doesn't work. "act" plays one step.
+function bench({ box, stars, face, show, act, say, hint }) {
+  let now = null, before = "", tab = "cast", at = 0, named = false, later;
+  function change(next, full) { if (!next) { say(full); return false; } if (!named && next.puppets.length && JSON.stringify(next.puppets.map((p) => p.name)) !== JSON.stringify(now.puppets.map((p) => p.name))) { next.name = titled(next); next.line = ""; } const wrong = show(next); if (wrong) { say(wrong); return false; } now = next; at = Math.min(at, now.play.length - 1); return true; }
+  const settle = () => { clearTimeout(later); later = null; const f = box.querySelector("#line-now"); if (f && f.value.trim() !== (now.play[at]?.says ?? "")) { if (change(edit(now, at, { says: f.value }), "")) return true; f.value = now.play[at].says ?? ""; } return false; };
+  const rows = {
+    cast: () => [el("div", { className: "row pics" }, ...[...now.puppets.filter((p) => !stars.some((s) => s.name === p.name)), ...stars].map((p) => {
+      const on = inShow(now, p.name), b = press(el("button", { className: "pick" }, el("span", { textContent: face(p.name) }), el("small", { textContent: p.name })), p.name, on);
+      b.onclick = () => { if (change(on ? leave(now, p.name) : join(now, p), on ? "Somebody has to be in the show." : now.puppets.length > 3 ? "Four is a full stage. Tap somebody to send them home." : "This show is full. Take out a line first.")) { if (!on) { at = now.play.length - 1; act(at); } draw(); } }; return b;
+    }))],
+    lines: () => {
+      const s = now.play[at], names = now.puppets.map((p) => p.name), steps = el("div", { className: "row steps" }, ...now.play.map((q, i) => { const b = press(el("button", { textContent: face(q.who) }), `Line ${i + 1}: ${q.who}`, i === at); b.onclick = () => { settle(); at = i; draw(); act(i); }; return b; }));
+      const more = press(el("button", { textContent: "＋", className: "more" }), "Add a line", false); more.removeAttribute("aria-pressed"); more.onclick = () => { settle(); const spare = now.play.findIndex((s) => s.says === LATE); if (spare >= 0 && spare !== at) { at = spare; draw(); const f = box.querySelector("#line-now"); f.focus(); f.select(); return; } if (change(addLine(now, at), "Fourteen lines is the most.")) { at++; draw(); const f = box.querySelector("#line-now"); f.focus(); f.select(); } }; steps.append(more);
+      const who = el("button", { className: "who", textContent: face(s.who) }); who.title = "Somebody else says this"; who.setAttribute("aria-label", `${s.who} says this. Tap for somebody else.`); who.onclick = () => { settle(); const next = names[(names.indexOf(now.play[at].who) + 1) % names.length]; if (names.length < 2) say("There is nobody else. Add somebody under Cast."); else if (change(edit(now, at, { who: next }), "")) { draw(); act(at); } };
+      const f = el("input", { type: "text", id: "line-now", maxLength: 60, value: s.says ?? "", placeholder: `What does the ${s.who} say?`, autocomplete: "off", enterKeyHint: "done" }); f.setAttribute("aria-label", `What the ${s.who} says`); f.onkeydown = (e) => { if (e.key === "Enter") f.blur(); };
+      f.oninput = () => { clearTimeout(later); later = setTimeout(() => { if (settle()) act(at); }, 700); }; f.onchange = () => { if (settle()) act(at); };
+      const bin = el("button", { className: "bin", textContent: "🗑" }); bin.setAttribute("aria-label", "Take this line out"); bin.title = "Take this line out"; bin.onclick = () => { clearTimeout(later); if (change(dropLine(now, at), "Somebody has to say something.")) draw(); };
+      const acts = el("div", { className: "row pics" }, ...Object.entries(ACTS).map(([k, a]) => { const b = press(el("button", { className: "pick" }, el("span", { textContent: a.icon }), el("small", { textContent: a.name })), a.name, s.do === k); b.onclick = () => { settle(); if (change(edit(now, at, { act: k }), "")) { draw(); act(at); } }; return b; }));
+      return [steps, el("div", { className: "row say" }, who, f, bin), acts];
+    },
+    mood: () => [el("div", { className: "row pics" }, ...MOODS.map((m) => { const b = press(el("button", { className: "pick" }, el("span", { textContent: m.icon }), el("small", { textContent: m.name })), m.name, now.music === m.music); b.style.setProperty("--light", m.light); b.classList.add("mood"); b.onclick = () => { if (change({ ...now, music: m.music, light: m.light }, "")) { draw(); act(0); } }; return b; }))],
+    title: () => { const f = (key, what, most) => { const i = el("input", { type: "text", maxLength: most, value: now[key] ?? "", placeholder: what, autocomplete: "off", enterKeyHint: "done" }); i.setAttribute("aria-label", what); i.onkeydown = (e) => { if (e.key === "Enter") i.blur(); }; i.oninput = () => { named = true; clearTimeout(later); later = setTimeout(() => change({ ...now, [key]: i.value.trim() }, ""), 250); }; return i; }; return [el("div", { className: "row names" }, f("name", "The name of the show", 44), f("line", "A small line under it", 80))]; },
+  };
+  function draw() {
+    hint(HINT[tab]); const tabs = el("div", { className: "tabs" }); tabs.setAttribute("role", "tablist");
+    for (const [k, [icon, name]] of Object.entries(TABS)) { const b = el("button", {}, el("span", { textContent: icon }), name); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === tab)); b.onclick = () => { finish(); tab = k; draw(); }; tabs.append(b); }
+    const seen = [...box.querySelectorAll(".tray .row")].map((r) => r.scrollLeft), was = box.querySelector(".tray")?.classList.contains(tab), tray = el("div", { className: `tray ${tab}` }, ...rows[tab]()); box.replaceChildren(tabs, tray);
+    if (was) tray.querySelectorAll(".row").forEach((r, i) => { r.scrollLeft = seen[i] ?? 0; }); if (tab === "lines") for (const b of tray.querySelectorAll("[aria-pressed=true]")) { const r = b.parentElement, x = b.offsetLeft - r.offsetLeft; if (x < r.scrollLeft + 8 || x + b.offsetWidth > r.scrollLeft + r.clientWidth - 56) r.scrollLeft = x - r.clientWidth / 2 + b.offsetWidth / 2; }
+  }
+  // Anything still being typed counts.
+  function finish() { if (tab === "lines") settle(); else if (tab === "title" && later) { const [a, b] = box.querySelectorAll(".names input"); clearTimeout(later); change({ ...now, name: a.value.trim(), line: b.value.trim() }, ""); } later = null; }
+  return {
+    start(recipe, mine) { now = mine ? structuredClone(recipe) : fresh(recipe); if (!mine && show(now)) now = structuredClone(recipe); before = JSON.stringify(now); at = 0; tab = "cast"; named = mine; box.hidden = false; draw(); },
+    done() { finish(); box.hidden = true; return JSON.stringify(now) === before ? null : now; },
+  };
+}
+
+return { bench };
+})();
 // src/web/app.js
 const m0 = await (async () => {
 const { parseRecipe, RecipeError, plain } = m1;
@@ -1312,33 +1458,38 @@ const { Theatre, SLAB } = m13;
 const { awake, band, crowd, deed, effect, isMuted, mute, say, tape, wake, whee } = m14;
 const { copyNow, send, shelfOf, chatTrip } = m15;
 const { EXAMPLES } = m16;
+const { bench } = m17;
+const { starsOf } = m18;
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), brush = canvas.getContext("2d"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STARS = { cat: "🐈", owl: "🦉", boot: "🥾", knight: "🤺", monster: "👹", skeleton: "💀", snail: "🐌", "T. rex": "🦖", bird: "🐦", octopus: "🐙", granny: "👵", sweater: "🧶", flamingo: "🦩", hippo: "🦛" };
 const theatre = new Theatre(calm), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-let current = null, report = null, company = null, problems = [], failed = null, link = "", film = null, on = null, open = 0, held = null, last = null, free = new Map(), told = 0;
+let current = null, report = null, company = null, problems = [], failed = null, link = "", film = null, on = null, open = 0, held = null, last = null, free = new Map(), told = 0, making = false, was = null, gift = false, guest = false;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3400); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("shadowpin");
-function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : "";
+function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. If your AI asked you something, answer it there first. Then copy its whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : "";
   problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
 }
 
 // A performance: the company follows the play, and every cue makes its sound when its moment comes.
-function performance_(who, stage, music = band(current.music, current.name)) {
-  const { play } = report, cues = play.cues.slice(); who.rewind(); let line = null;
+function performance_(who, stage, music = band(current.music, current.name), only = null) {
+  const { play } = report, cues = only ? play.cues.filter((c) => c.t >= only.t0 - 0.02 && c.t < only.t1) : play.cues.slice(), end = only ? only.t1 + 0.5 : play.long; who.rewind(); if (only) who.jump(only.t0); let line = null;
   return { over: false, get line() { return line && { ...line, grow: Math.min(1, (who.t - line.t) * 8, Math.max(0, (line.until - who.t) * 5)) }; }, get t() { return who.t; },
     step(dt) {
       who.step(dt); music.tick(); const t = who.t;
       while (cues.length && cues[0].t <= t) { const c = cues.shift(); if (c.kind === "say") { const d = who.dolls.find((q) => q.puppet.name === c.who), next = cues.find((q) => q.kind === "say"); say(c.text, c.long, c.voice, Math.max(1, d.big > 4 ? 1.6 : Math.min(1.6, d.big))); line = { who: c.who, text: c.text, t: c.t, until: Math.min(c.t + c.long + 0.9, next ? next.t : 1e9), doll: d }; if (stage === theatre) $("said").textContent = `${c.who}: ${c.text}`; } else if (c.kind === "deed") deed(c.act, c.long); else if (c.kind === "sound") effect(c.sound); else { crowd(c.crowd); stage.react(c.crowd); } }
-      music.quiet(line && t < line.t + 2); if (line && t > line.until) line = null; if (t >= play.long) this.over = true;
+      music.quiet(line && t < line.t + 2); if (line && t > line.until) line = null; if (t >= end) this.over = true;
     } };
 }
 const talkOf = (p) => { const l = p?.line; return l && { text: l.text, grow: l.grow, at: clamp(l.doll.base.x, -16, 16) }; };
 function start() { release(); free.clear(); $("big").setAttribute("aria-pressed", "false"); on = performance_(company, theatre); open = 0; if (awake()) effect("curtain"); label(); }
+// Plays a single step, for somebody who is writing it.
+function act(i) { const b = report.play.beats.find((q) => q.i === i); if (!b) return; wake(); release(); free.clear(); on = performance_(company, theatre, awake() ? band(current.music, current.name) : { tick() {}, quiet() {} }, b); open = 1; label(); }
 function stop() { if (!on) return; on = null; $("said").textContent = ""; free.clear(); for (const d of company.dolls) roam(d); label(); }
-function label() { $("go").textContent = on ? (awake() || isMuted() ? "Stop" : "Play with sound") : "Play the show"; document.body.classList.toggle("quiet", $("go").textContent === "Play with sound"); }
-$("go").onclick = () => { if (film || !company) return; const silent = !awake() && !isMuted(); wake(); if (on && !silent) { stop(); return; } start(); setTimeout(label, 120); };
+function label() { $("go").textContent = gift ? "Start the show" : on ? (awake() || isMuted() ? "Stop" : "Play with sound") : "Play the show"; document.body.classList.toggle("onstage", !!on && $("go").textContent === "Stop"); document.body.classList.toggle("quiet", $("go").textContent === "Play with sound"); }
+$("go").onclick = () => { if (film || !company) return; if (gift) { unwrap(); return; } const silent = !awake() && !isMuted(); wake(); if (on && !silent) { stop(); return; } start(); setTimeout(label, 120); };
 
 // Free play. Every puppet stands where you left it, on its stick, until somebody grabs it.
 function roam(d, drop = false) {
@@ -1362,7 +1513,7 @@ function release() {
   const turned = Math.round(tilt / 360) * 360, lean = tilt - turned; d.base.x += Math.sin((lean * Math.PI) / 180) * d.puppet.com[1] * 0.9; d.base.y = Math.max(0, d.base.y); const keep = free.get(d); roam(d, true); free.get(d).wantBig = keep?.wantBig ?? 1; canvas.classList.remove("grabbing");
 }
 canvas.addEventListener("pointerdown", (e) => {
-  if (film || !company || held) return; const p = spot(e), hit = find(...p, e.pointerType === "touch" ? 1.3 : 0.5); if (!hit) return; e.preventDefault(); const first = !awake(); wake(); if (on) stop(); label();
+  if (gift) { e.preventDefault(); unwrap(); return; } if (film || !company || held) return; const p = spot(e), hit = find(...p, e.pointerType === "touch" ? 1.3 : 0.5); if (!hit) return; e.preventDefault(); const first = !awake(); wake(); if (on) stop(); label();
   const { d, b, at } = hit; if (!free.has(d)) roam(d); d.flip = free.get(d).flip; held = { d, id: e.pointerId, now: p, was: p, bx: d.base.x, speed: 0, quiet: first ? 0.3 : 0 }; d.held = { part: b.part, at, x: 0, y: 0 }; last = d; aim(); try { canvas.setPointerCapture(e.pointerId); } catch { /* the finger is already gone */ }
   canvas.classList.add("grabbing"); whee(d.puppet.voice, 0.3, d.big); $("big").setAttribute("aria-pressed", String(free.get(d).wantBig > 1.6)); told = 2;
 });
@@ -1380,14 +1531,14 @@ function tick(now) {
   if (film) film.tick(dt);
   else if (company) {
     const dpr = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight; if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
-    theatre.step(dt); open += (1 - open) * (1 - Math.exp(-dt * 3.4));
+    theatre.step(dt); open += ((gift ? 0 : 1) - open) * (1 - Math.exp(-dt * 3.4));
     if (on) { on.step(dt); if (on.over) { stop(); } }
     else {
       aim(); for (const d of company.dolls) { if (held?.d === d) { const f = free.get(d); f.big += (f.wantBig - f.big) * (1 - Math.exp(-dt * 3.2)); d.step(dt, { x: d.base.x, y: d.base.y, tilt: d.base.tilt, flip: d.flip, big: f.big, up: 0, jaw: 0 }, false); held.speed += (d.jolt - held.speed) * Math.min(1, dt * 7); held.quiet -= dt; if (held.speed > 7 && held.quiet <= 0) { whee(d.puppet.voice, held.speed / 26, d.big); held.quiet = 0.24; if (held.speed > 19) theatre.react("laugh"); } } else d.step(dt, roaming(d, dt)); }
     }
-    const wide = innerWidth > 820, flat = wide && innerHeight <= 540, left = wide ? 372 : 0, w = $("words"), top = w.offsetTop + w.offsetHeight + (wide ? H * 0.045 : 24), low = flat ? H - 52 : $("controls").offsetTop - (wide ? 10 : 22);
+    const wide = innerWidth > 820, flat = wide && innerHeight <= 540, left = wide && !guest ? 372 : 0, w = $("words"), top = w.offsetTop + w.offsetHeight + (wide ? H * 0.045 : 24), low = flat && !making ? H - 52 : $("controls").offsetTop - (wide ? 10 : making ? 2 : 22);
     theatre.fit(W, H, dpr, [left + (wide ? 24 : 4), top, W - (flat ? 170 : wide ? 24 : 4), low], { heads: wide ? 0.2 : 0.3, foot: flat ? H - 4 : $("controls").offsetTop + (wide ? 74 : 14) });
-    theatre.draw(brush, { dolls: company.dolls, talk: on ? talkOf(on) : told > 1 ? null : { text: "Grab a puppet and shake it!", at: 0, hint: true }, open, held: held?.now });
+    theatre.draw(brush, { dolls: company.dolls, talk: on ? talkOf(on) : told > 1 || gift || making ? null : { text: "Grab a puppet and shake it!", at: 0, hint: true }, open, held: held?.now });
   }
   requestAnimationFrame(tick);
 }
@@ -1400,10 +1551,26 @@ function openRecipe(input, { key = null, shared = false } = {}) {
   }
   release(); on = null; failed = null; current = recipe; report = r; company = new Company(r.show, r.play); last = null; free.clear(); theatre.load(r.show);
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); trouble(r.works ? "" : "Almost. Send your AI this:", r.problems);
+  dress();
+  gift = shared && r.works; visit(gift); if (key?.startsWith("mine")) $("yours").textContent = "Edit"; $("gifted").lastChild.textContent = recipe.name; $("send").hidden = true; document.body.classList.toggle("gift", gift); makeLink(); if (gift) { open = 0; for (const d of company.dolls) roam(d); label(); } else start(); return true;
+}
+function dress() {
+  const recipe = current, r = report;
   $("title").textContent = recipe.name; $("line").textContent = recipe.line; document.title = `${recipe.name}, a shadowpin play`; canvas.setAttribute("aria-label", `A shadow theatre with ${recipe.puppets.map((p) => p.name).join(", ")}. Drag a puppet, or use the arrow keys and the space bar.`);
   $("facts").textContent = r.works ? `${r.pieces} pieces and ${r.pins} ${r.pins === 1 ? "pin" : "pins"}. Every joint lines up and holds.` : "Fix the puppets first, then print them."; $("print").disabled = $("film").disabled = !r.works;
-  makeLink(); start(); return true;
 }
+// A friend who opens a link sees a closed curtain and nothing else. The rest of the page comes back when they make one.
+function visit(on) { guest = on; document.body.classList.toggle("guest", on); $("yours").textContent = on ? "Make one like this" : "Make your own"; }
+function unwrap() { gift = false; document.body.classList.remove("gift"); wake(); start(); setTimeout(label, 120); }
+// Making a show by hand.
+const tidyFace = (n) => STARS[n] ?? "🎭", maker = bench({ box: $("bench"), stars: starsOf(Object.values(EXAMPLES)), face: tidyFace, say: toast, act, hint: (t) => { $("what").textContent = t; }, show(next) {
+  let recipe, r; try { recipe = parseRecipe(next); r = judge(recipe); } catch (e) { return e instanceof RecipeError ? e.problems[0] : "That doesn't work on this stage."; } if (!r.works) return /seconds/.test(r.problems[0]) ? "That makes the show too long. Take out a line, or write a shorter one." : "That doesn't work on this stage.";
+  release(); on = null; const same = JSON.stringify(recipe.puppets) === JSON.stringify(current.puppets) && recipe.light === current.light; current = recipe; report = r; if (same) company.play = r.play; else { company = new Company(r.show, r.play); theatre.load(r.show); } last = null; free.clear(); for (const d of company.dolls) if (!same) roam(d); trouble("", []); dress(); makeLink(); label(); return "";
+} }), WHAT = $("what").textContent;
+function make(on) { making = on; document.body.classList.toggle("making", on); if (on) { $("send").hidden = true; visit(false); } else { $("what").textContent = WHAT; $("yours").textContent = "Edit"; } }
+$("yours").onclick = () => { if (film || !company) return; wake(); if (problems.length) { toast("This show needs a fix first. See step 2."); return; } if (on) stop(); release(); told = 2; const key = $("shelf").querySelector("[aria-current=true]")?.dataset.key ?? null; was = { recipe: plain(current), key }; make(true); maker.start(plain(current), !!key?.startsWith("mine")); if (innerWidth <= 820) scrollTo({ top: 0 }); };
+$("done").onclick = () => { const r = maker.done(); make(false); if (!r) { openRecipe(was.recipe, { key: was.key }); $("yours").textContent = was.key?.startsWith("mine") ? "Edit" : "Make your own"; return; } { kept.keep({ name: current.name, text: JSON.stringify(plain(current)) }); history.replaceState(null, "", location.pathname + location.search); showMine("mine0"); $("send").hidden = false; } start(); };
+$("send").onclick = () => $("share").onclick(); $("yours2").onclick = () => $("yours").onclick();
 
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our dog Biscuit steals a sausage from a very serious wizard", change: "Make the knight a chicken, with a funnier ending" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
@@ -1459,7 +1626,7 @@ async function unpack(s) {
 // The link is made as soon as a play opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; link = ""; if (online) pack(plain(r)).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#play=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Send it to someone who loves a show.", say: toast }); else if (current) copy(JSON.stringify(plain(current)), "Copied. Your friend can paste it into step 2."); };
+$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Send it to someone who loves a show.", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(plain(current)), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new show."], { fixable: false });
 async function fromLink() {
   if (!location.hash.startsWith("#play=")) return false; const m = location.hash.match(/^#play=([\w-]+)$/) ?? [];
@@ -1477,16 +1644,16 @@ function showMine(now = "") {
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; openRecipe(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { const mid = making; if (mid) { maker.done(); make(false); $("yours").textContent = "Make your own"; } kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(mid); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; wake(); history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; openRecipe(r, { key }); setTimeout(label, 120); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; $("shelf").append(b);
 }
-// On a phone the first screen starts with a way to make your own.
-{ const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), Object.assign(document.createElement("small"), { textContent: "Make your own" })); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
+// On a phone the row ends with the way to brand new puppets.
+{ const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Ask an AI"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), Object.assign(document.createElement("small"), { textContent: "Ask an AI" })); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
 showMine();
 const given = $("play-recipe"); // set when an AI agent saved this page with a play inside
-if (!(await fromLink())) { const broken = location.hash.startsWith("#play="), [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && openRecipe(given.textContent, { shared: true }))) openRecipe(r, { key }); if (broken) brokenLink(); }
+if (!(await fromLink())) { const broken = location.hash.startsWith("#play="), [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && openRecipe(given.textContent))) openRecipe(r, { key }); if (broken) brokenLink(); }
 requestAnimationFrame(tick);
 window.shadowpin = { theatre, get company() { return company; }, get on() { return on; }, get held() { return held; }, get report() { return report; } };
 

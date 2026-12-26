@@ -43,3 +43,6 @@ test("extreme but allowed recipes are quick, fit the page, and end in a show or 
 });
 test("too many points in all are refused at once", () => { const t = performance.now(); assert.throws(() => parseRecipe(crowd(200)), /Use at most 1200 in the whole play/); assert.ok(performance.now() - t < 2000); });
 test("examples are checked and ready within a second or so", () => { for (const [n, r] of recipes) { const t = performance.now(); judge(r); assert.ok(performance.now() - t < 4000, n); } assert.equal(shows.size, 7); });
+test("a show can be shared and opened again, also when a puppet walks to a place on the floor", () => {
+  const r = { name: "Walk", puppets: [{ name: "cat", parts: [{ name: "body", shapes: [{ shape: "oval", size: [4, 4] }] }] }], play: [{ who: "cat", do: "walk", says: "Hi.", to: -6 }] }, once = parseRecipe(r); assert.deepEqual(parseRecipe(plain(once)), once);
+});

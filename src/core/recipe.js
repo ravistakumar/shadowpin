@@ -17,7 +17,7 @@ function readJson(input) {
   for (const t of tries) for (const fix of [(x) => x, (x) => x.replace(/,(\s*[}\]])/g, "$1"), (x) => x.replace(/[\u201c\u201d]/g, '"').replace(/,(\s*[}\]])/g, "$1")]) {
     try { const v = JSON.parse(fix(t.trim())); if (v && typeof v === "object") return v; } catch { /* try the next one */ }
   }
-  throw new RecipeError([cut || /\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no play in this text. Copy your AI's whole answer, with the part between { and }."]);
+  throw new RecipeError([cut || /\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no play in this text. If your AI asked you something, answer it there first. Then copy its whole answer, with the part between { and }."]);
 }
 const strip = (s) => s.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ");
 const text = (v, max) => (typeof v === "string" || typeof v === "number" ? strip(String(v)).replace(/\s+/g, " ").trim().slice(0, max).trim() : "");
@@ -69,7 +69,7 @@ export function parseRecipe(input) {
     recipe.scenery.push({ name, height: num(o.height, `${w}: "height"`, 1, 22, 8), x: num(o.x, `${w}: "x"`, -17, 17, 0), up: num(o.up, `${w}: "up"`, 0, 21, 0), shapes: shapes(o.shapes, `${w}: "shapes"`, MOST.shapes), holes: shapes(o.holes, `${w}: "holes"`, MOST.holes, true) });
   }
   for (const [i, v] of list(raw.play, "play", MOST.beats, 1, '"play": [{ "who": "cat", "says": "Hello?", "do": "enter" }].').entries()) {
-    const o = obj(v) ?? {}, w = `Step ${i + 1} of the play`, who = text(o.who, 20), p = recipe.puppets.find((q) => q.name.toLowerCase() === who.toLowerCase()), says = text(o.says, 70), to = typeof o.to === "number" ? [o.to, null] : o.to;
+    const o = obj(v) ?? {}, w = `Step ${i + 1} of the play`, who = text(o.who, 20), p = recipe.puppets.find((q) => q.name.toLowerCase() === who.toLowerCase()), says = text(o.says, 70), to = typeof o.to === "number" ? [o.to, null] : Array.isArray(o.to) && o.to.length === 1 ? [o.to[0], null] : o.to;
     if (typeof o.says === "string" && o.says.trim().length > 70) wrong(`${w} is too long to say in one go. Keep "says" under 60 characters, or make two steps.`);
     if (!p) wrong(`${w}: "who" should be the name of a puppet: ${recipe.puppets.map((q) => q.name).join(", ")}.`);
     const step = { who: p?.name ?? who, says, do: pick(o.do, `${w}: "do"`, DEEDS, says ? "talk" : "wait") };

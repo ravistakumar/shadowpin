@@ -12,7 +12,11 @@ Your AI is good at jokes and bad at joints. So shadowpin splits the job. The AI 
 
 Six shows are included. A dinosaur who can't reach his ice cream. A skeleton who ordered pizza in 1742. An octopus who gets a sweater with two sleeves.
 
-## Make one
+## Make a show by hand, in a minute
+
+Press **Make your own**. Pick puppets from any of the shows, write what they say, and choose how they say it: jump, shiver, fall over or go huge. Every line plays as soon as you write it. Press **Done**, then **Send it**: your friend gets a link to a closed curtain. No AI needed, and you can print these puppets too.
+
+## Ask an AI for new puppets
 
 1. [Open shadowpin](https://ravistakumar.github.io/shadowpin/).
 2. Say what the show is about and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
